@@ -4,7 +4,7 @@ This page is for release 0.52.3. It tells you how to install NekoServer, what se
 
 ## Before you start
 
-You need a PC that stays on, with 64-bit Linux already installed and connected to the internet, 8 GB of memory or more, and at least one formatted drive. Keep your phone close: setup helps you set it up. The full list is in the README, under [What you need](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md#what-you-need).
+You need a PC that stays on, a 64-bit Intel or AMD one (x86_64; a Raspberry Pi or another ARM board will not do), with Linux already installed and connected to the internet, 8 GB of memory or more, and at least one formatted drive. Keep your phone close: setup helps you set it up. The full list is in the README, under [What you need](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md#what-you-need).
 
 NekoServer never formats a drive. If a drive must be formatted, do it yourself first, and check twice that it is the right one.
 
@@ -12,7 +12,7 @@ NekoServer never formats a drive. If a drive must be formatted, do it yourself f
 
 Open a terminal (Ctrl+Alt+T on most desktops), as your normal user.
 
-Does `sudo` say `command not found`, or that you are `not in the sudoers file`? Debian does this when a root password was set during its installation. Become root with `su -` (it asks for that root password), then run `apt install sudo` and `usermod -aG sudo yourname` (your own login name), type `exit`, log out, log in again, and go on below.
+Does `sudo` say `command not found`, or that you are `not in the sudoers file`? Debian does this when a root password was set during its installation. Become root with `su -` (it asks for that root password), then run `apt install sudo` and `usermod -aG sudo yourname` (your own login name), type `exit`, log out, log in again, and go on below. On Arch, also as root: `pacman -S sudo`, `usermod -aG wheel yourname` and `echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel`, then `exit`, log out and log in again. On another Linux, install sudo with its package manager and let your account use it.
 
 Then run:
 
@@ -41,10 +41,10 @@ Nothing is installed until you say yes on the review page. Before that, you only
 2. **Where to store your apps and files.** The storage page lists every drive on the PC. Choose the drive for the apps, the drive for the backups, where photos, films, music and files are kept, and an optional removable drive for an offline copy. Each line has a recommended drive: press Enter to take it. Choosing a drive changes nothing on it.
 3. **Your own media.** Do you already have films, shows or music? Give their folders (up to 8 of each kind). They can be used where they are, or copied into the library.
 4. **Backups.** When the backups run, and how many nightly backups are kept (1 to 7; 3 if you do not choose).
-5. **Accounts.** Strong passwords made for you (recommended), or your own logins. This page also sets the dashboard PIN (6 to 8 digits) and the password for the shared folders.
+5. **Accounts.** Strong passwords made for you (recommended), or your own logins. This page also sets the dashboard PIN (6 to 8 digits) and the password for the shared folders (when there is something to share: photos, films and shows, or music).
 6. **Review.** "Ready to install NekoServer" shows what will be installed and where. Type `back` to go back to the first page.
 7. **One approval.** Type `yes` in the terminal, or press **Install selected apps** in the window. Enter alone approves nothing. No step asks "install this?" again after this.
-8. **The steps.** Now setup installs everything. It only stops for what needs the running server: signing in to Tailscale, the download sources, your phone, the alerts you switched on, and a **backup password**. Choose the backup password once and write it down: you need it to restore the list of your app passwords. At the end, setup runs a first checkup and backup, then shows a finishing page.
+8. **The steps.** Now setup installs everything. It only stops for what needs the running server: signing in to Tailscale, the download sources, your phone, the alerts you switched on, Ask Neko's model if you switched it on, and a **backup password**. Choose the backup password once and write it down: you need it to restore the list of your app passwords. At the end, setup runs a first checkup and backup, then shows a finishing page.
 
 ## The terminal and the setup window
 
