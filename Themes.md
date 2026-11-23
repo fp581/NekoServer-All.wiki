@@ -2,7 +2,7 @@
 
 The dashboard has two looks. Each one has a dark mode and a light mode. This page is for release 0.52.3.
 
-![The two looks side by side](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/looks-compare.webp)
+![The two looks side by side: Moonlit Neko on the left, Professional on the right, on the same pages, dark then light](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/looks-side-by-side.gif)
 
 ## The two looks
 
@@ -13,14 +13,10 @@ These are the names Settings shows:
 
 A new browser starts with Moonlit Neko, in dark mode.
 
-![A busy server in both looks](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/looks-busy.webp)
-
 ## How to switch
 
 - **Look:** open Settings (the ⚙ button at the top right) and choose under **Theme**.
 - **Dark or light:** press the ☾ / ☀ button at the top right. Or, in Settings, choose under **Appearance**: dark, light, or **Same as this device**, which follows your phone or computer.
-
-![Switching the look in Settings, Theme](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/looks-switch.webp)
 
 ## Where your choice is kept
 
