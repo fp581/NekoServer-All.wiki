@@ -56,7 +56,7 @@ Every job writes a short report (`reports/jobs/<job>.json` on the apps drive): r
 Two services, on purpose:
 
 - **The web server** (`serve.rs`) shows the page (`dashboard/`) and the readings. It runs as an unprivileged user and cannot change anything on the server.
-- **The control service** (`control.rs`) does everything that changes something: restarting an app, an update, an upgrade, Family Nest. It asks for the dashboard PIN on every device except the server itself, and locks out a device after too many wrong PINs.
+- **The control service** (`control.rs`) does everything that changes something: restarting an app, an update, an upgrade, Family Nest. It asks for the dashboard PIN on every device, the server too; only fans and lights can be changed without it, and only on the server itself. It locks out a device after too many wrong PINs.
 
 The page is reached on the server itself, or from your devices over Tailscale. Nothing is open to the internet.
 
