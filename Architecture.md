@@ -105,7 +105,3 @@ Backups to a family member's NekoServer in another house, over Tailscale (`runti
 | Recovery after a lost drive | `recover.py` and `recovery_wizard.py` |
 
 Facts shared by setup and the runtime (paths, ports, the list of apps) are kept once, in `runtime/src/shared.json`, and read by both.
-
-## Keeping this page current
-
-This page describes how the parts fit together, not each function. When a change moves a part, adds a job or changes how two parts talk, update the section it touches. History belongs in the changelog, not here.
