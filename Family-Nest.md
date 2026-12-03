@@ -1,12 +1,13 @@
 Back up folders from one NekoServer to another in a trusted household. Backups travel privately over Tailscale and are encrypted on the sending server.
 
 > [!IMPORTANT]
-> Family Nest is a **2.0.0 prerelease** feature. [v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) includes the core backup workflow. The dedicated nest machine, multiple nests, individual-file browsing, and the family streaming library were documented in development and are marked below. Check your build before following those steps. [Stable and beta](Stable-and-beta)
+> This guide covers **v2.0.0-rc.2**. It includes encrypted backups to one nest, folder restores, and recovery on a replacement server. [v2.0.0-rc.2 release notes](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) · [Tagged Family Nest guide](https://github.com/fp581/NekoServer-All/blob/v2.0.0-rc.2/nekoserver/FAMILY-NEST.md)
 
 - [Check requirements](#what-you-need)
 - [Set up a backup](#set-it-up)
 - [Save your Recovery Kit](#the-recovery-kit)
 - [Get files back](#get-files-back)
+- [Planned features](#planned-features)
 
 ## What it is
 
@@ -21,7 +22,7 @@ The **nest** is the NekoServer that stores the backups. It reserves a **slot** w
 
 ## What you need
 
-- Both servers running a **2.0.0 build that includes Family Nest**, signed in to Tailscale.
+- Both servers running **v2.0.0-rc.2**, signed in to Tailscale. [Stable and beta](Stable-and-beta)
 - On each server, enable **Optional extras** → **Family Nest - backups with family** in setup.
 - On the host’s media drive, allow space for the slot **plus 2 GB**.
 - Choose folders already on your NekoServer, such as shared folders, Immich originals, or Nextcloud files. Phones and computers continue to send their files to your NekoServer through the apps you already use.
@@ -32,11 +33,9 @@ Open **Family Nest** in the dashboard and enter your dashboard PIN. The host cre
 
 <a name="1-the-nests-owner-signs-the-nest-machine-in-to-tailscale-once"></a>
 
-### 1. The host checks which Tailscale machine to share
+### 1. The host identifies the server in Tailscale
 
-**On v2.0.0-rc.2**, use the Tailscale and access-rule instructions on the slot card when it is created. This build uses the host server’s Tailscale machine. For separate Tailscale accounts, apply the slot’s rule so the recipient can reach only the backup service.
-
-**On a build with a dedicated nest machine**, find **The nest on Tailscale** and select **Sign the nest in to Tailscale**. Sign in to the account the host server uses and select **Connect**. The card shows **Signed in** and the name, usually `<server>-nest`. Sign this machine in before creating the slot so the slot can use it.
+Use the host server’s existing Tailscale machine. The slot card shows which machine to share when sharing is needed, along with the access rule.
 
 <a name="2-the-nests-owner-makes-a-slot"></a>
 
@@ -50,11 +49,8 @@ Open **Family Nest** in the dashboard and enter your dashboard PIN. The host cre
 
 ### 3. The host grants access over Tailscale
 
-If the servers are already in the same Tailscale network, skip machine sharing. For separate networks, follow **Let [name] reach this nest (Tailscale)** on the slot card.
-
-1. Open **Machines** in the Tailscale admin console and share the machine named by the slot card with the recipient’s Tailscale login.
-2. Have the recipient accept the Tailscale share invitation using the account their server uses. That invitation is separate from the `NEST1-` backup invite.
-3. Apply the access rule shown on the slot card when using the host server’s machine or when a restrictive Tailscale policy requires an explicit grant for a dedicated nest machine.
+1. **For separate Tailscale accounts:** Under **Let [name] reach this server (Tailscale)**, open **Machines** and share the host machine with the recipient. They accept the share using the account their server uses. This invitation is separate from the `NEST1-` backup invite.
+2. **For both shared and separate accounts:** Open **Access controls** and apply the backup-service rule shown on the slot card. If the card uses a placeholder email, replace it with the recipient’s Tailscale email. The rule grants access to the backup service. Existing broader rules may still grant access to other services.
 
 <a name="4-the-family-member-pairs"></a>
 
@@ -68,7 +64,7 @@ If the servers are already in the same Tailscale network, skip machine sharing. 
 | Connection result | What to check |
 | --- | --- |
 | **Connected** | Ready. A Tailscale relay also works, with lower throughput. |
-| **Step 1 is missing** | Confirm that the host shared the correct machine and the recipient accepted with the right account. |
+| **Step 1 is missing** | Confirm that the recipient’s server can see the host in Tailscale. If the accounts are separate, check that the recipient accepted the share with the right account. |
 | **Step 2 is missing** | Check that Family Nest is enabled on the host and that the slot’s Tailscale access rule is in place. |
 | **The nest is offline** | Bring the host online. Scheduled backups retry automatically. |
 | **The nest refused this home’s login** | Check the invite for mistakes and confirm the slot still exists. |
@@ -83,14 +79,10 @@ Keep the kit away from your server. You’ll need it to open the backups after a
 ## What a backup does
 
 - NekoServer checks every 10 minutes for work. The dashboard shows **Looking at files**, **Uploading**, and **Backed up**. **Backed up, some files skipped** lists files it could not read.
-- A failed backup retries up to nine times over about four hours. An interrupted upload sends the data the nest still needs.
+- A retryable failure gets up to **nine attempts total**, counting the first attempt, over about four hours. A full slot or refused login requires action before another attempt. An interrupted upload can resend data from after restic’s last index checkpoint.
 - Both servers show **Nearly full** at 95% capacity. A full slot retains its earlier restore points.
 - The host applies retention daily. Defaults are seven daily, four weekly, and six monthly restore points per slot. Use **Dry run: what would be removed?** to preview the next cleanup.
-- Under **Change size or remove**, the host can increase capacity or remove the slot and its backups.
-
-## More than one nest
-
-**Requires a build with multiple-nest support.** Under **Back up to one more nest**, paste another invite and select **Pair with this nest too**. You can pair with up to four nests. Each runs independently and has its own folders, schedule, restore points, and Recovery Kit. Save each kit. Use **Stop backing up to [name]** to stop sending new backups to an additional nest.
+- Under **Change size or remove**, the host can increase capacity or permanently delete the slot and its backups.
 
 ## Get files back
 
@@ -98,9 +90,7 @@ Keep the kit away from your server. You’ll need it to open the backups after a
 
 1. Open **Restore files** → **Show the restore points**.
 2. Pick a restore point and select the **Folders to restore**.
-3. Choose **Into this new folder**. Existing files stay in place.
-
-**On a build with individual-file browsing**, open **Bring back one file**, select **Look inside**, browse the restore point, and select **Bring back** beside the file.
+3. Choose **Into this new folder** and use a new or empty destination. Existing files stay in place.
 
 ### On a new server, after the old one is lost
 
@@ -109,38 +99,21 @@ Have your Recovery Kit and access to the machine used by the slot. For an encryp
 1. Enable **Family Nest** at the start of installation.
 2. After Tailscale and the drives, choose **Restore from a Family Nest** when setup offers it.
 3. Insert the USB key and enter its passphrase, or paste the `NEST1-` line. If you just inserted the key, select **Look again**.
-4. Pick a restore point. Empty or missing folders are restored in place. For a folder that already contains files, the copy goes to a nearby folder named `Restored from Family Nest <date>`.
+4. Pick a restore point. Empty or missing folders are restored in place. For a folder that already contains files, the copy goes to a nearby folder named `Restored from Family Nest <date>`. Setup waits before starting the apps.
 5. Backups continue to the same slot for the restored configuration.
 
 If you missed the setup prompt, pair from **Invite or Recovery Kit** in the dashboard and use **Restore files**.
 
-## The family library
+<a name="more-than-one-nest"></a>
+<a name="the-family-library"></a>
+<a name="add-a-family-member"></a>
+<a name="choose-what-each-person-sees"></a>
+<a name="what-family-members-can-do"></a>
 
-**Requires a build with family library support.** This feature streams selected media from Jellyfin or Navidrome over a separate Tailscale machine, usually `<server>-library`. It can also provide Seerr for requests. Share only media you have the right to share.
+## Planned features
 
-### Add a family member
-
-1. In **Family Nest** → **Share your library**, select **Sign the library in to Tailscale** and connect it once.
-2. Enter the person’s name and Tailscale login. Choose libraries, title visibility, device and quality limits, and weekly request limits.
-3. Select **Add the family member**. Save and share the login privately when it appears. The password is shown once.
-4. Share the library machine through Tailscale. The recipient accepts with their own account and uses the applicable app address.
-
-| App | Address |
-| --- | --- |
-| Jellyfin | `http://<server>-library:8096` |
-| Navidrome via a Subsonic client | `http://<server>-library:4533` |
-| Seerr with the Jellyfin login | `http://<server>-library:5055` |
-
-### Choose what each person sees
-
-Choose selected titles only (the default), all titles in selected libraries except those you hide, or all titles in selected libraries including future additions. Open **Choose their films and shows** or **Hide films or shows from them** to filter and select titles individually or in bulk. A series counts as one title. Navidrome music is shared a whole library at a time.
-
-### What family members can do
-
-Members can stream, keep their own history and favorites, add to the **Family picks** Jellyfin playlist, and request titles within the limits you set. Seerr requests require your approval before download. Family accounts are for streaming and requests, with access limited to the libraries you choose. The accounts stay off local TV sign-in screens.
-
-Streaming uses your home’s upload bandwidth. Jellyfin may transcode streams to the configured quality limit. To revoke access, select **Remove** on the member’s card and stop sharing the library machine with them in Tailscale.
+The rc.2 release notes list the family streaming library, a sharing wizard, and support for more than one nest as upcoming. In the tagged rc.2 workflow, share the host’s existing Tailscale machine and restore whole folders. [rc.2 release notes](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) · [Tagged Family Nest guide](https://github.com/fp581/NekoServer-All/blob/v2.0.0-rc.2/nekoserver/FAMILY-NEST.md)
 
 ## Read more
 
-[Family Nest technical guide](https://github.com/fp581/NekoServer-All/blob/beta/nekoserver/FAMILY-NEST.md)
+[Family Nest technical guide for v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/blob/v2.0.0-rc.2/nekoserver/FAMILY-NEST.md)
