@@ -59,7 +59,7 @@ App backends listen on `127.0.0.1`. The gateway publishes selected apps through 
 | Operation | Safeguards |
 | --- | --- |
 | **App update** | Waits for the configured settling period, snapshots the app, applies the update, and restores the snapshot if verification fails. Major app upgrades need approval. |
-| **Linux package check** | The **System** tab displays information gathered daily by `nekoserver-system-check.timer` and `system_updates.py`. Administrators apply OS updates using the distribution’s tools. Setup also manages its own dependencies and performs a full system update when run from a terminal on Arch. |
+| **Linux package check** | The **System** tab displays information gathered daily by `nekoserver-system-check.timer`, which runs the runtime's `system-check` command (`system_check.rs`). Administrators apply OS updates using the distribution’s tools. Setup also manages its own dependencies and performs a full system update when run from a terminal on Arch. |
 | **NekoServer upgrade** | `upgrade.py` downloads and applies the new release using saved settings. It checks previously working steps and rolls back to the retained release on failure. `/etc/nekoserver-backups/upgrade.json` records progress for recovery after interruption. Dashboard upgrades leave Linux packages to the administrator. |
 
 [v1.2.8 maintenance guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/MONTHLY-MAINTENANCE.md#system-updates)
