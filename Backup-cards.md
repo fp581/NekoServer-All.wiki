@@ -1,85 +1,80 @@
-# Backup cards
-
-Backup cards are SD cards and USB sticks that hold an extra copy of your photos, videos and documents, kept somewhere other than your home. If a fire, a flood or a burglary takes the server and its drives, the cards are still there. This page is for release 1.2.8.
+Keep an extra copy of your photos, videos, and documents on SD cards or USB sticks stored away from home. This guide covers **v1.2.8**.
 
 ## What is copied
 
-| On the cards | Not on the cards |
+| On backup cards | Covered by other server backups |
 | --- | --- |
-| Immich's original photos and videos | Immich's albums, faces and accounts |
-| Each person's Nextcloud files | Films, shows and music |
-| | App settings |
+| Immich’s original photos and videos | Immich albums, face data, and accounts |
+| Each person’s Nextcloud files | App settings |
 
-The other backups, on the media drive and the offline backup drive, still cover the rest.
+Films, shows, and music are outside the scope of backup cards. Keep your other backups running.
 
-> **The cards are not encrypted.** Anyone who holds a card can read it. Keep the cards somewhere safe.
+> [!WARNING]
+> Backup cards are unencrypted. Anyone with a card can read its files. Store the cards in a secure place away from your server.
 
 ## Switch them on
 
-Backup cards are off until you switch them on:
-
-1. Run setup: `sudo bash install.sh`.
-2. On the first page, under **Storage**, switch on **Backup cards**.
-
-See [Install and setup](Install-and-setup).
+Run `sudo bash install.sh` from the installer folder. On the first setup page, enable **Storage** → **Backup cards**. [Install and setup](Install-and-setup)
 
 ## Add a card
 
-1. **Prepare an empty SD card or USB stick**, formatted ext4 or exFAT. exFAT can also be read on Windows and macOS. NekoServer never formats or erases a card: if it is not empty, format it on a computer first.
-2. **Plug it into the server.** On a desktop it opens as a folder by itself. Without a desktop, mount it yourself, for example `sudo mkdir -p /mnt/card && sudo mount /dev/sdb1 /mnt/card` (`lsblk -f` shows its name).
-3. **On the dashboard, open Backup cards** and enter your PIN. Press **Look for cards**. Each card is listed with what it is.
-4. **An empty card says it can be card N of the set.** Press **Use this as card N of the set**, tick that you understand the copies are not encrypted, and confirm.
-5. **Write the number on the card.**
+1. Prepare an **empty** SD card or USB stick formatted as **ext4** or **exFAT**. exFAT also works on Windows and macOS. NekoServer expects you to prepare the card on a computer first. Formatting erases existing files.
+2. Plug the card into the server. On a desktop it normally mounts automatically. On a headless server, use `lsblk -f` to identify the card’s partition before mounting it. For example, if the confirmed partition is `/dev/sdb1`:
 
-The cards are numbered card 1, card 2, and so on. Together they are **the set**. If a card cannot be used, the page says why: for example, it already holds files, it belongs to another set, or it is full.
+   ```bash
+   sudo mkdir -p /mnt/card
+   sudo mount /dev/sdb1 /mnt/card
+   ```
+
+3. In the dashboard, open **Backup cards**, enter your PIN, and select **Look for cards**.
+4. Select **Use this as card N of the set**. Acknowledge that the files are unencrypted and confirm.
+5. Label the card with its assigned number. Keep cards from the same set together in your records.
+
+The dashboard explains why a card is unavailable, such as existing files, a full card, or a card that belongs to another set.
 
 ## How the cards are filled
 
-- **Every night**, an hour after the other nightly backups (06:15 with the usual times), NekoServer copies what is new or changed to the card that is plugged in.
-- **Each file is copied once.** It is read back and checked before it counts. Nothing on a card is ever overwritten or deleted.
-- **One card at a time.** A card is filled until it is full; then the next card takes over. Keep the full cards: they keep their files for good.
-- **To copy now**, press **Write to the card now** on the Backups page or the Backup cards page. Leave the card in until the Backups page says it is done.
+- The card job runs nightly, one hour after the other nightly backups (**06:15** on the default schedule).
+- It copies new or changed files and reads each copy back to verify it. Files already on the card are retained.
+- Use one card at a time. When it fills, keep it and add the next card to the set.
+- To start immediately, select **Write to the card now** on **Backups** or **Backup cards**. Wait for **Backups** to show that the job finished before removing the card.
 
 ## What the dashboard shows
 
-- **Backup cards:** your cards, which one is plugged in, which are full, how many files are on the cards, how many wait for a card, and when a card was last written.
-- **Backups:** the card job, like the other backups.
-- **Needs attention**, and your phone if you set up alerts: when a card is full, or when no card was written for 30 days.
+| Where | What you can see |
+| --- | --- |
+| **Backup cards** | The active and full cards, saved and pending file counts, and the last write |
+| **Backups** | Status and result of the card job |
+| **Needs attention** | Full cards and a reminder after 30 days without a write. Phone alerts also appear if configured. |
 
 ## Check your cards
 
-An SD card can go bad over the years. Once a year or so:
-
-1. Plug the card in.
-2. On the Backup cards page, press **Check this card** on its row.
-3. Every copy on the card is read and compared with its checksum. The page shows the progress, then the result.
-
-A damaged copy no longer counts, and the next run copies that file again onto the card that is plugged in. Keep the card: its other copies are fine. A check changes nothing on the card.
+About once a year, plug in each card, open **Backup cards**, and select **Check this card**. The dashboard shows progress and the result. The check reads each file and compares its checksum without writing to the card. A damaged copy stops counting as verified. The next run copies the affected file again if it is available, and the remaining verified copies stay usable.
 
 ## When something goes wrong
 
 | What you see | What to do |
 | --- | --- |
-| **No card plugged in** | Nothing is written that night, and the dashboard shows how many files wait. Plug in a card of the set; they are copied the next night. |
-| **Card N is full** | Add a new empty card as above; it becomes card N+1. The files that waited go onto it. |
-| **No card written for 30 days** | A quiet reminder appears on the dashboard and on your phone. Plug a card of the set in overnight. |
-| **A card was taken out while it was written** | Nothing on it is lost. Plug it in again; the next run continues where it stopped. |
-| **The card is read-only** | SD cards have a small lock switch on the side. Slide it to unlocked and plug the card in again. A card that is read-only without the switch may be failing. |
-| **A card is lost** | Your photos and documents are still on the server and in its other backups. Anyone who finds the card can read it. |
-| **The server was set up again, or the apps drive replaced** | The Backup cards page lists your old cards as cards of an older set. Plug them in and press **Take these cards back**: the server makes them its own set again, without copying anything twice. |
+| **No card plugged in** | Insert a card from the set. Pending files will be copied on the next run. |
+| **Card N is full** | Add an empty card as card N+1. Keep the full card for recovery. |
+| **No card written for 30 days** | Leave a card inserted overnight or start a manual write. |
+| **Card removed during a write** | Reinsert the card. The next run resumes the interrupted work. |
+| **Card is read-only** | Check the SD card’s physical lock. A card that remains read-only may be failing. |
+| **Card is lost** | Check your server and other backups for the files. Treat files on the missing card as readable by anyone who finds it. |
+| **Server rebuilt or apps drive replaced** | Insert the old cards and choose **Take these cards back**. NekoServer adopts the set and tracks files already copied. |
 
 ## Get files back
 
-**With the server:**
+### With NekoServer
 
 1. Run `sudo bash install.sh --recover`.
-2. Choose **Restore something from a backup**, then **From backup cards**.
-3. Plug in a card. The menu shows what is on it.
-4. Type a word to look for (or choose every file) and a new folder. The files are restored into that folder.
+2. Select **Restore something from a backup** → **From backup cards**.
+3. Insert a card. Browse or search its contents, or choose all files.
+4. Choose a new destination folder. The restore writes there and leaves your apps and card data intact.
 
-Nothing on the card or in your apps is changed.
+### With any Linux computer
 
-**Without the server**, on any Linux computer: every card carries its own restore tool. You need only Python 3 and the card. Mount the card read-only, go to its top folder, and run:
+Mount the card read-only and open a terminal at its top-level folder. With Python 3 installed, run:
 
 ```bash
 python3 NekoBackup/tools/neko-restore.py info
@@ -87,9 +82,9 @@ mkdir ~/restored
 python3 NekoBackup/tools/neko-restore.py restore ~/restored
 ```
 
-Every file is also an ordinary file under `NekoBackup/objects/`, which any program can open. [CARD-RECOVERY.md](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/CARD-RECOVERY.md) explains each step.
+You can also open the stored files directly under `NekoBackup/objects/`.
 
 ## Read more
 
-- [BACKUP-CARDS.md](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/BACKUP-CARDS.md): backup cards in full.
-- [CARD-RECOVERY.md](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/CARD-RECOVERY.md): getting files back from a card without NekoServer.
+- [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/BACKUP-CARDS.md)
+- [Card recovery guide](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/CARD-RECOVERY.md)

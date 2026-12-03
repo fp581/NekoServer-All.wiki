@@ -1,238 +1,173 @@
-# Install and setup
+Install NekoServer on a Linux PC, finish guided setup, and connect your devices. This guide covers **v1.2.8**.
 
-How to install NekoServer on a Linux PC, what setup asks you, and what to do afterwards. This page is for the stable release, **1.2.8**.
+- [Check requirements](#before-you-start)
+- [Install](#install)
+- [Walk through setup](#what-setup-asks)
+- [Open your dashboard and apps](#after-setup)
+- [Rerun setup](#run-setup-again), [update](#update-nekoserver), or [uninstall](#uninstall)
 
 ## Before you start
 
-You need:
-
-| What | Details |
+| Requirement | Details |
 | --- | --- |
-| **A 64-bit Intel or AMD PC** (x86_64) | One that can stay on. ARM boards such as the Raspberry Pi are not supported. |
-| **Linux, already installed and up to date** | Debian 12 or newer; Ubuntu 24.04 or newer (and Linux Mint and others built on it); Arch Linux or Nyarch; Fedora 42 or newer; RHEL 10, Rocky Linux 10, AlmaLinux 10 or CentOS Stream 10, or newer; openSUSE Leap 16 or newer, Tumbleweed or Slowroll. [SUPPORT.md](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/SUPPORT.md) says what is tested on each. |
-| **8 GB of memory or more** | The apps use about 2 GB when idle, and more while Immich reads new photos or Jellyfin converts a video. |
-| **At least one formatted drive** | ext4 is the safe choice. One drive can hold everything, as can the disk Linux runs from (about 70 GB free). |
-| **An internet connection** | And 5 GB free on the system disk for the packages. |
-| **Your phone** | Setup helps you set up the apps on it. |
-| **About an hour** | Most of it is waiting. |
+| **PC** | 64-bit Intel or AMD (x86_64) that can stay on. ARM devices such as the Raspberry Pi are outside the supported hardware. |
+| **Linux** | Debian 12+, Ubuntu 24.04+ and compatible derivatives, Arch Linux or Nyarch, Fedora 42+, RHEL 10+, Rocky Linux 10+, AlmaLinux 10+, CentOS Stream 10+, openSUSE Leap 16+, Tumbleweed, or Slowroll. Check the [support matrix](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/SUPPORT.md) for each distribution’s test status. |
+| **Memory** | At least 8 GB. Apps use about 2 GB at idle. Photo indexing and video transcoding use more. |
+| **Storage** | At least one formatted drive. ext4 is recommended. For a single-drive installation on the system disk, allow about 70 GB for apps and media. |
+| **Internet and system disk space** | Internet access and 5 GB free for packages. |
+| **Phone and time** | Have your phone ready if you plan to use it for remote access. Set aside about an hour, mostly for installation. |
 
-With more than one drive, setup gives each one a role:
-
-| Role | Holds | Free space |
+| Storage role | What it holds | Free space |
 | --- | --- | --- |
-| **The apps drive** | NekoServer, the apps' settings and databases, and by default the photos and music | 20 GB at least, 100 GB or more recommended. Use your fastest drive. |
-| **The media drive** | Films, shows, Nextcloud files and the backups | 50 GB at least, 500 GB or more recommended. Use your biggest drive. It can be the same drive as the apps drive. |
-| **The offline backup drive** (optional) | A weekly copy of your photos and Nextcloud files | 16 GB at least, and room for those files. A USB drive formatted ext4 or exFAT. |
+| **Apps drive** | NekoServer, app settings and databases, and by default photos and music | 20 GB minimum, 100 GB or more recommended. Use your fastest drive. |
+| **Media drive** | Films, shows, Nextcloud files, and backups | 50 GB minimum, 500 GB or more recommended. Can share the apps drive. |
+| **Offline backup drive** (optional) | Weekly copies of photos and Nextcloud files | At least 16 GB and enough space for the data. Use an ext4 or exFAT USB drive. |
 
-The repository's guides call the apps drive "the SSD" and the media drive "the HDD", whatever kind of drive they are.
+The repository guides sometimes call the apps drive the “SSD” and the media drive the “HDD” regardless of hardware.
 
-> **NekoServer never formats a drive.** If a drive needs formatting, do it yourself first (for example with GNOME Disks), and check twice that it is the right drive. Formatting erases everything on it.
+> [!WARNING]
+> NekoServer uses drives you have already formatted. Formatting erases everything on the selected drive. Verify the drive before formatting it.
 
-Try NekoServer on a spare PC or a virtual machine first if you can.
+You can try the setup first on a spare PC or virtual machine.
 
 ## Install
 
-1. **Open a terminal** as your normal user: press **Ctrl+Alt+T**, or search the apps menu for **Terminal**.
-2. **Download NekoServer and start setup.** Type these three lines, pressing Enter after each:
-
-   ```bash
-   git clone https://github.com/fp581/NekoServer-All.git
-   cd NekoServer-All/nekoserver
-   sudo bash install.sh
-   ```
-
-3. **Type your login password** when `sudo` asks, then press Enter. Nothing appears while you type; that is normal.
-
-Setup now works on its own for 5 to 15 minutes. You see a lot of text in the terminal; you do not need to read it. Then setup's first page appears (see [What setup asks](#what-setup-asks)).
-
-### If `git` is not installed
-
-The terminal says `git: command not found`. Install git, then type the three lines again:
-
-| Linux | Command |
-| --- | --- |
-| Debian, Ubuntu, Linux Mint | `sudo apt update && sudo apt install git` |
-| Fedora, RHEL, Rocky Linux, AlmaLinux | `sudo dnf install git` |
-| openSUSE | `sudo zypper install git` |
-| Arch Linux, Nyarch | `sudo pacman -S git` |
-
-### If `sudo` does not work
-
-The terminal says `sudo: command not found`, or that you are `not in the sudoers file`. This happens on Debian when a root password was set during its installation.
-
-**On Debian:**
-
-1. Become root: type `su -` and enter the root password.
-2. Install sudo and give your account access (replace `yourname` with your login name):
-
-   ```bash
-   apt install sudo
-   usermod -aG sudo yourname
-   ```
-
-3. Type `exit`, log out of your desktop, and log in again.
-4. Start again at [Install](#install).
-
-**On Arch Linux**, as root:
+Open a terminal as your normal user, then run:
 
 ```bash
-pacman -S sudo
-usermod -aG wheel yourname
-echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel
-```
-
-Then type `exit`, log out and log in again.
-
-**On another Linux**, install sudo with its package manager and let your account use it.
-
-**Without sudo at all**, you can run setup as root and name your account, from the `NekoServer-All/nekoserver` folder: `SUDO_USER=yourname bash install.sh`. Setup then sets the server up for that account.
-
-## What happens first
-
-Before any question, setup prepares the PC:
-
-1. **It installs the packages the apps need** (Docker, Tailscale, Caddy, Samba and a few tools). On most Linux systems it only refreshes the package lists; on Arch it updates the whole system, because Arch supports only full updates. If that installs a new kernel, setup asks you to restart and run `sudo bash install.sh` again.
-2. **It gets NekoServer's background program ready.** It downloads the ready-built program that comes with the release and checks it against its build record. If that is not possible, it compiles the program on your PC, which takes longer.
-3. **It checks the PC** has what setup needs (for example systemd 247 or newer). If something is missing, it stops and says what.
-4. **It opens the setup window** on a PC with a desktop.
-
-If it stops here, it says why. The most common cause is a website your network blocks (a proxy, a parental filter, an ad-blocker such as Pi-hole, a VPN). Fix that, then run `sudo bash install.sh` again.
-
-## The terminal and the setup window
-
-Setup is one process that you can follow in two places at once:
-
-- **The terminal** is always there. Answer by typing and pressing Enter: `yes` or `no`, a number from a list, or a password. Keep it open until the finishing screen.
-- **The setup window** opens in your web browser by itself, on a PC with a desktop. It shows the same pages with buttons. Answer in the window or in the terminal: the first answer counts.
-
-Closed the window? Copy the address the terminal shows (it starts with `http://127.0.0.1:`) into a browser on the same PC. The window works only on that PC, and only while setup runs. On a server without a desktop, the terminal is enough; nothing is missing.
-
-![The setup window](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-window.webp)
-
-## What setup asks
-
-Setup asks all its choices first, shows a review, and installs nothing until you approve it.
-
-### Your choices (nothing is installed yet)
-
-1. **What would you like this server to do?** Each app and extra is a switch:
-   - **Apps:** Photos and phone backup (Immich), Movies and shows (Jellyfin), Music (Navidrome), Personal files (Nextcloud).
-   - **Also find and download new ones:** one more switch inside Movies and shows and inside Music. It adds Seerr, Sonarr, Radarr, Lidarr, Prowlarr and qBittorrent. It is on unless you switch it off.
-   - **Optional extras:** a TV connected to this PC, alerts on your phone, a warning when the server stops checking in, and a local AI assistant (Ask Neko).
-   - **Storage:** drives in a NAS, and [backup cards](Backup-cards).
-
-   In the window, press a switch. In the terminal, type a line's number to switch it, then press Enter to go on. Any combination works, including none of the apps. The dashboard, the backups and Tailscale are always set up.
-
-2. **Where to store your apps and files.** Setup lists every drive in the PC with its size, kind and how full it is. Choose the apps drive, the media drive, where the photos, films, music and Nextcloud files go, and the optional offline backup drive. Each line has a recommended drive: press Enter (or keep the window's choice) to take it. You never type a drive's name, and choosing a drive changes nothing on it.
-
-3. **Films, shows or music you already have.** Name their folders (up to 8 of each kind). Each folder can be used where it is or copied into the library.
-
-4. **When the backups run.** Press Enter to keep the times shown.
-
-5. **App passwords.** Choose one:
-   - **Create strong passwords for me** (recommended). Setup makes every app login, an 8-digit dashboard PIN and the shared-folder password. You can look any of them up later.
-   - **Choose my own logins.** You type each app's login, a dashboard PIN (6 to 8 digits) and the shared-folder password, each twice.
-
-   On a first install you also choose the **backup password**, with either choice: 8 characters or more, typed twice. It locks the copy of your app logins kept in the backups. **Write it down.** It cannot be shown or recovered, and you need it to restore those logins on a new server.
-
-6. **Ready to install NekoServer.** The review shows what will be installed, where your apps and files will be kept, and what setup will still stop to ask.
-
-7. **Approve.** Press **Install selected apps** in the window, or type `yes` in the terminal. Type `back` to return to the first page. Enter alone approves nothing. No step asks "install this?" again after this.
-
-### The installation
-
-After your approval, setup works through its steps. It stops only for what needs you:
-
-1. **Tailscale.** Setup opens Tailscale's sign-in page. Create a free account or sign in (with Google, Microsoft, Apple or GitHub; use the account you will also use on your phone), press **Connect**, then answer `yes`.
-2. **The drives** are mounted, and their free space is checked again.
-3. **The apps** are installed and started. This is the longest wait: 15 to 60 minutes.
-4. **Connecting the apps.** With the download apps, setup offers a list of download sources, with the recommended ones ticked: press Enter to take them. It may also ask for the music check's login or the shared-folder password, if they were not set earlier.
-5. **The TV**, only if you switched it on.
-6. **Your phone.** First switch on **MagicDNS** and **HTTPS Certificates** in Tailscale (setup opens the page). Then install Tailscale on your phone, sign in with the same account and switch it on. Setup shows a QR code for each app, which phone app to install, and its login. Test one app with Wi-Fi off. Answer `yes` to **Is your phone set up?** when it all works.
-7. **Your home network.** Setup finds the connection to your router and says which it uses. Tip: reserve that address for the server in your router ("DHCP reservation"), so it stays the same.
-8. **Alerts**, only the ones you switched on: setup explains what to set up and sends a test.
-9. **The first checkup and backup.** Setup checks every app, runs each backup once, and checks the whole server. This takes a few minutes to an hour.
-10. **The finishing screen** shows what is done, anything that still needs you, and your app addresses.
-
-![Setup in the terminal](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-terminal.webp)
-
-### When something goes wrong
-
-- **A step does not finish.** Setup says why and, when it knows a fix, shows it as a few steps. Do them, then press **Retry this step** in the window, or answer `yes` to `Retry this step now?` in the terminal. A step can be retried three times in one run. At the end, setup lists every step that did not finish, each with its own retry.
-- **A step you confirm yourself** (the phone, a TV test) has **Skip for now** in the window; Ctrl+D does the same in the terminal. The step waits for the next run.
-- **Ctrl+C** stops setup. Nothing already done is lost.
-
-## After setup
-
-**The dashboard** shows your apps, backups, drives and hardware:
-
-| Where | Address |
-| --- | --- |
-| On the server | `http://127.0.0.1:8787`, or **NekoServer Dashboard** in the apps menu |
-| On your phone or laptop, with Tailscale on | `https://yourserver.tailXXXX.ts.net:8448` (setup shows your exact address) |
-
-**Your apps** have private addresses that work on every device signed in to your Tailscale account, at home or away:
-
-| App | Phone app | Address ends in |
-| --- | --- | --- |
-| Jellyfin (films and shows) | Streamyfin, or Jellyfin's own app | `:8443` |
-| Seerr (requests) | The phone's browser | `:8444` |
-| Immich (photos) | Immich | `:8445` |
-| Navidrome (music) | Amperfy (iPhone), Substreamer or Ultrasonic (Android) | `:8446` |
-| Nextcloud (files) | Nextcloud | `:8447` |
-| The dashboard | The phone's browser | `:8448` |
-
-At home, other devices can also use the server's home address, for example `https://192.168.1.20:8442` for the app menu.
-
-**To see an app's login**, run this on the server (the finishing screen shows the exact command for your server):
-
-```bash
-sudo python3 /srv/nekoserver/installer/releases/v1.2.8/account-setup.py show jellyfin
-```
-
-The backups run by themselves from now on. The [install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md#using-your-server) covers everyday use: shared folders, family logins, and more.
-
-## Run setup again
-
-Run the same command in the same folder:
-
-```bash
+git clone https://github.com/fp581/NekoServer-All.git
 cd NekoServer-All/nekoserver
 sudo bash install.sh
 ```
 
-Setup keeps everything already done. Steps you already confirmed (Tailscale, the phone, the TV tests) are not asked again. On a PC that already has NekoServer, setup first says what it found and offers the choices that apply:
+Enter your Linux login password if `sudo` prompts for it. Characters are hidden as you type. Allow about 5–15 minutes for preparation and the first setup screen.
+
+### If git is not installed
+
+Install Git for your distribution, then repeat the installation commands.
+
+| Linux | Command |
+| --- | --- |
+| Debian, Ubuntu, Linux Mint | `sudo apt update && sudo apt install git` |
+| Fedora, RHEL, Rocky Linux, AlmaLinux, CentOS Stream | `sudo dnf install git` |
+| openSUSE | `sudo zypper install git` |
+| Arch Linux, Nyarch | `sudo pacman -S git` |
+
+### If sudo does not work
+
+Use your distribution’s administrator account to install and configure `sudo`. On Debian, run `su -`, then `apt install sudo` and `usermod -aG sudo yourname`, replacing `yourname` with your login. On Arch Linux, install `sudo` as root, add the user to `wheel` with `usermod -aG wheel yourname`, and use `visudo` to enable the distribution’s wheel rule. Log out and back in after changing group membership.
+
+You can also run setup directly as root from the `NekoServer-All/nekoserver` directory with `SUDO_USER=yourname bash install.sh` to set up the server for that account.
+
+## What happens first
+
+1. Setup refreshes package lists and installs system dependencies such as Docker, Tailscale, Caddy, and Samba. On Arch it performs a full update. If prompted after a kernel update, reboot and run `sudo bash install.sh` again.
+2. It verifies and uses the release’s prebuilt runtime when possible. If needed, it builds the runtime locally, which takes longer.
+3. It checks requirements such as **systemd 247 or later**, then opens the setup window on desktop systems.
+
+If setup stops during preparation, read the error. A proxy, VPN, or network filter can block a required download. Resolve the reported issue and rerun setup.
+
+## The terminal and the setup window
+
+Both show the same setup. Use either interface and keep the terminal open until the finishing screen. The first answer you submit counts. If you close the browser window, copy its `http://127.0.0.1:…` address from the terminal into a browser on the server. On a headless server, complete setup in the terminal.
+
+![NekoServer setup window](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-window.webp)
+
+## What setup asks
+
+<a name="your-choices-nothing-is-installed-yet"></a>
+
+### Review and approve your choices
+
+Setup prepares system packages first. It installs the selected NekoServer apps and applies your choices after you approve the review.
+
+1. **Choose apps and extras.** Choose any combination of Immich, Jellyfin, Navidrome, and Nextcloud. The optional **Also find and download new ones** switches under Movies and shows and Music are on by default and add Seerr, Sonarr, Radarr, Lidarr, Prowlarr, and qBittorrent. The other switches cover a connected TV, phone alerts, missed check-in alerts, Ask Neko, NAS storage, and [backup cards](Backup-cards). The dashboard, backup services, and Tailscale are always set up.
+2. **Choose storage.** Select the apps and media drives, the location of each library, and an optional offline backup drive. Setup shows drive size, type, usage, and its recommended choices.
+3. **Add existing libraries.** Supply up to eight folders each for films, shows, and music. Use them in place or copy them into your new library.
+4. **Schedule backups.** Accept the defaults or choose your own times.
+5. **Set logins.** Let setup generate app passwords, an eight-digit dashboard PIN, and a shared-folder password, or enter your own logins and a six- to eight-digit PIN. On the first install, both options require a separate backup password of at least eight characters.
+6. **Review and approve.** Check the apps, storage, and remaining prompts, then select **Install selected apps** or type `yes` in the terminal. Type `back` to review your choices again.
+
+> [!IMPORTANT]
+> Keep the backup password somewhere safe. It protects the backed-up app credentials and is required to restore them on a new server. NekoServer cannot retrieve it for you.
+
+### The installation
+
+1. **Connect Tailscale.** Sign in on the page setup opens, choose **Connect**, then answer `yes`. Use the same Tailscale account on your phone.
+2. **Wait for drives and apps.** Setup mounts drives, verifies space, installs apps, and starts them. Apps can take 15–60 minutes. If you enabled download apps, review the suggested sources. Setup may also request a music-check login or shared-folder password if missing.
+3. **Complete optional TV setup and tests** if enabled.
+4. **Connect your phone.** Enable **MagicDNS** and **HTTPS Certificates** on the Tailscale page setup opens. Install and enable Tailscale on your phone, then use the QR codes, app names, and logins shown in setup. Test one app with Wi-Fi off before confirming.
+5. **Review the home network and any alerts.** Setup identifies the connection to your router. A DHCP reservation can keep the server’s home address stable. If you enabled alerts, follow the setup prompts and check the test notification.
+6. **Wait for the initial checks and backup.** Setup checks the apps and server, and runs each backup once. This can take a few minutes to an hour. The finishing screen shows your private addresses and any outstanding steps.
+
+![NekoServer setup in a terminal](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-terminal.webp)
+
+## When something goes wrong
+
+| Situation | What to do |
+| --- | --- |
+| A step fails | Follow the explanation, then select **Retry this step** or answer `yes` at **Retry this step now?**. Each step can be retried up to three times in one run. The finishing screen also lists unfinished steps with retry options. |
+| You need to finish a phone or TV check later | Use **Skip for now** in the window or **Ctrl+D** in the terminal. The step stays pending for your next run. |
+| You need to stop setup | Press **Ctrl+C**. Completed work is recorded so setup can continue later. |
+
+## After setup
+
+Open the dashboard on the server at `http://127.0.0.1:8787` or from the **NekoServer Dashboard** app shortcut. On your phone or laptop, use the private Tailscale address shown in setup, such as `https://yourserver.tailXXXX.ts.net:8448`.
+
+| App | Client | Tailscale HTTPS port |
+| --- | --- | --- |
+| Jellyfin | Streamyfin or Jellyfin | `8443` |
+| Seerr | Browser | `8444` |
+| Immich | Immich | `8445` |
+| Navidrome | Amperfy (iPhone), Substreamer or Ultrasonic (Android) | `8446` |
+| Nextcloud | Nextcloud | `8447` |
+| Dashboard | Browser | `8448` |
+
+On the home network, the optional LAN app menu can also be reached at the server’s LAN address, for example `https://192.168.1.20:8442`. Use the exact address setup displays. [Remote access guide](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GATEWAY.md)
+
+To look up an app login, run the command shown on the finishing screen. For example, with `<version>` replaced by your release (such as `v1.2.8`):
+
+```bash
+sudo python3 /srv/nekoserver/installer/releases/v<version>/account-setup.py show jellyfin
+```
+
+Scheduled backups start automatically. For shared folders, family logins, and everyday use, see the [install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md#using-your-server).
+
+## Run setup again
+
+From `NekoServer-All/nekoserver`, run `sudo bash install.sh`. Setup uses your saved answers and offers the choices that apply to your server.
 
 | Choice | What it does |
 | --- | --- |
-| **Continue unfinished setup** | Goes on with what was left. What is done stays done. |
-| **Review this NekoServer update** | Shows what a newer release changes, before anything is installed. |
-| **Change apps or settings** | Shows your saved answers. Change only what you want. Switching an app off stops it and deletes nothing. |
-| **Restore from a backup** | Brings files or settings back. Nothing is restored before you approve it. |
+| **Continue unfinished setup** | Resumes pending steps and keeps finished ones. |
+| **Review this NekoServer update** | Shows the changes in a newer release before installing it. |
+| **Change apps or settings** | Opens your saved answers. Switching an app off stops it and retains its files. |
+| **Restore from a backup** | Reviews the recovery options and asks for approval before restoring. |
 
-Your answers are saved in `my-config.json`, next to `install.sh`. You do not need to edit it.
+Setup stores your answers in `my-config.json` beside `install.sh`.
 
 ## Update NekoServer
 
-- **From the dashboard:** open **Updates**, then the **NekoServer** tab, and press **Upgrade NekoServer**. The upgrade checks the server afterwards and puts the previous release back if anything does not work. See [Stable and beta](Stable-and-beta).
-- **From the terminal:** run `sudo bash install.sh` in the folder. When a newer release is out, setup offers to get it first (`git pull`), then shows **Review this NekoServer update**.
+- **Dashboard:** Open **Updates** → **NekoServer** → **Upgrade NekoServer**. [Stable and beta](Stable-and-beta)
+- **Terminal:** Run `sudo bash install.sh` from the installer directory. If setup offers to fetch a newer release, accept or run `git pull`, then choose **Review this NekoServer update**.
 
-After an upgrade from the dashboard, the server runs a newer release than your downloaded folder. Run `git pull` in `NekoServer-All` before you next run `sudo bash install.sh` there; setup tells you if you forget.
+After an upgrade from the dashboard, run `git pull` in your local `NekoServer-All` checkout before using its installer again.
 
 ## Uninstall
 
-Uninstalling never formats a drive, and keeps your photos, films, music and files unless you choose otherwise.
+Run these commands from the folder you installed from:
 
-1. Open a terminal in the folder you installed from: `cd NekoServer-All/nekoserver`
-2. Optionally, see what each choice would remove, with sizes. This changes nothing: `bash uninstall.sh --dry-run`
-3. Start it: `sudo bash uninstall.sh`. A numbered checklist appears.
-4. **Choose what goes.** Type a line's number and press Enter to switch it on or off; press Enter alone when the list is right. Only NekoServer itself and the app containers are switched on at first.
-5. **Check the plan.** It lists every folder that would go, with its size. Type `yes` to go on.
-6. **Type the phrase** it shows, exactly. It then removes what you chose and says what it did.
+```bash
+cd NekoServer-All/nekoserver
+bash uninstall.sh --dry-run
+sudo bash uninstall.sh
+```
 
-What stays: your drives and whatever you kept on them, this folder, and the packages NekoServer installed (Docker, Samba, Caddy, Tailscale and others). Remove those with your package manager if you do not want them.
+The dry run previews choices and sizes. In the interactive checklist, check the selected items. NekoServer and its app containers are initially selected. Review every directory in the planned removal, then type `yes` and the exact confirmation phrase if the plan is correct.
+
+Uninstallation keeps your drives, installer checkout, and system packages. Your media and personal files stay on disk unless you explicitly choose to remove them.
 
 ## Read more
 
-- [Setup guide](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GUIDED-SETUP.md): every page of setup in detail.
-- [Install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md): the full reference, including optional settings and the other ways to run setup.
+- [Guided setup](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GUIDED-SETUP.md)
+- [Install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md)

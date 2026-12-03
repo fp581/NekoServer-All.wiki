@@ -1,42 +1,52 @@
 # NekoServer
 
-NekoServer turns a Linux PC into a private home server for your photos, films, music and files. One guided setup installs the apps you choose (Immich, Jellyfin, Navidrome and Nextcloud), makes their accounts, connects them, sets up the backups and gives you one dashboard for all of it. Nothing is opened to the internet: you reach your server from your own devices through Tailscale.
+Turn a Linux PC into a private home server for photos, films, music, and files. Guided setup installs the apps you choose, creates their accounts, configures backups, and gives you one dashboard. Reach your server from your devices through Tailscale, without opening ports on your router.
 
-The current stable release is **1.2.8**. The next release, **2.0.0**, is in release candidates and adds [Family Nest](Family-Nest).
+**Stable** · [v1.2.8](https://github.com/fp581/NekoServer-All/releases/tag/v1.2.8)  
+**Prerelease** · [v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) introduces [Family Nest](Family-Nest) backups.
 
 ## Start here
 
-1. [Install and setup](Install-and-setup): what you need, how to install, what setup asks, and how to run it again or remove it.
-2. [Themes](Themes): the dashboard's themes, and dark and light mode.
-3. [Backup cards](Backup-cards): an extra copy of your photos and documents on SD cards or USB sticks kept away from home.
-4. [Family Nest](Family-Nest) (2.0.0): back up to the NekoServer of someone you trust, in another house.
-5. [Stable and beta](Stable-and-beta): the release channels, and how to join or leave the beta.
+| If you want to… | Go to |
+| --- | --- |
+| Set up your first server or change an existing one | [Install and setup](Install-and-setup) |
+| Change the dashboard theme or text size | [Themes](Themes) |
+| Keep a copy of photos and documents on removable storage | [Backup cards](Backup-cards) |
+| Back up to a trusted household over Tailscale | [Family Nest](Family-Nest) |
+| Upgrade, join the beta, or return to the stable channel | [Stable and beta](Stable-and-beta) |
 
-![The setup window](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-window.webp)
+![NekoServer guided setup in the browser](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-window.webp)
+
+*Guided setup in an earlier release. The current setup follows the steps in the installation guide.*
+
+## Choose your apps
+
+| App | What it does |
+| --- | --- |
+| **Immich** | Photo and video library with phone backup |
+| **Jellyfin** | Streaming for films and TV shows |
+| **Navidrome** | Streaming for your music library |
+| **Nextcloud** | Personal file storage and sync |
 
 ## Guides
 
-The full guides are in the repository, next to the code:
-
-| Guide | What it covers |
+| Guide | What you’ll find |
 | --- | --- |
-| [Install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md) | Requirements, install, using your server, backups, uninstalling |
-| [Setup guide](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GUIDED-SETUP.md) | Every page of setup, and what each answer does |
-| [Dashboard](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/DASHBOARD.md) | The dashboard's pages, the PIN and the themes |
-| [Backup cards](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/BACKUP-CARDS.md) | Backup cards in full |
-| [Monthly check and updates](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/MONTHLY-MAINTENANCE.md) | The monthly check, app updates and NekoServer upgrades |
-| [Recovery](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/RECOVERY.md) | Getting files back, and rebuilding after a lost drive |
-| [Remote access](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GATEWAY.md) | The private app addresses, at home and away |
-| [Support](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/SUPPORT.md) | What is tested, experimental or not supported |
-
-![Setup in the terminal](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-terminal.webp)
+| [Install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md) | Requirements, installation, everyday use, and removal |
+| [Guided setup](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GUIDED-SETUP.md) | Every setup screen and what each choice does |
+| [Dashboard](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/DASHBOARD.md) | Dashboard pages, PIN, and appearance |
+| [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/BACKUP-CARDS.md) | Card setup, rotation, and verification |
+| [Maintenance](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/MONTHLY-MAINTENANCE.md) | Monthly checks, app updates, and NekoServer upgrades |
+| [Recovery](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/RECOVERY.md) | Restore files or rebuild after losing a drive |
+| [Remote access](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GATEWAY.md) | Private app addresses at home and away |
+| [Support matrix](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/SUPPORT.md) | Tested, experimental, and unsupported configurations |
 
 ## For developers
 
-- [Architecture](Architecture): how the parts fit together, and where to start reading the code.
-- [CONTRIBUTING.md](https://github.com/fp581/NekoServer-All/blob/main/CONTRIBUTING.md): how to build, test and send a change.
-- [Changelog](https://github.com/fp581/NekoServer-All/blob/main/CHANGELOG.md): what changed in each release.
+- [Architecture](Architecture) explains setup, the runtime, storage, and where to start in the code.
+- [Contributing](https://github.com/fp581/NekoServer-All/blob/main/CONTRIBUTING.md) covers building, testing, and submitting changes.
+- [Changelog](https://github.com/fp581/NekoServer-All/blob/main/CHANGELOG.md) records what changed in each release.
 
 ## Licence
 
-NekoServer is free software under the [GNU General Public License, version 3](https://github.com/fp581/NekoServer-All/blob/main/LICENSE) (GPL-3.0).
+NekoServer is free software under the [GNU General Public License, version 3](https://github.com/fp581/NekoServer-All/blob/main/LICENSE).

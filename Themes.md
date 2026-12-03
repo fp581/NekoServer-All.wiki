@@ -1,49 +1,46 @@
-# Themes
-
-How to change the dashboard's look, and switch between dark and light mode. This page is for release 1.2.8.
-
-![Moonlit Neko and Professional on the same pages, dark then light](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/looks-side-by-side.gif)
+Customize how the NekoServer dashboard looks. This guide covers **v1.2.8**.
 
 ## The themes
 
-| Theme | What it looks like |
+| Theme | Appearance |
 | --- | --- |
-| **Professional (quiet, no cat)** | The default. A calm panel where only the status has colour, one easy-to-read font, and plain words ("Everything is running."). |
-| **Moonlit Neko (with the cat)** | Purple and peach colours, a small black cat on every page, and friendly words. |
-| **High contrast** | Professional's layout in black on white, or white on black, with strong lines. |
-| **Ocean** | Professional's layout in deep blue-greens. |
-| **Rose** | Professional's layout in warm greys, with a rose accent. |
+| **Professional** | Default. A restrained layout with a single font and color reserved for status. |
+| **Moonlit Neko** | Purple and peach, a small black cat, and friendlier status messages. |
+| **High contrast** | The Professional layout in black and white with stronger outlines. |
+| **Ocean** | The Professional layout in deep blue-green tones. |
+| **Rose** | The Professional layout in warm grays with a rose accent. |
 
-Every theme has a dark and a light mode. A new browser starts with Professional, in dark mode. In Moonlit Neko the two modes are called **Neko night** and **Lamplight**.
+![Moonlit Neko and Professional dashboards in dark and light mode](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/looks-side-by-side.gif)
 
-In the Professional layouts, every status also has a shape, so you can tell them apart without colour: a **circle** when all is fine, a **triangle** when something needs you, a **square** when something is broken, and a **ring** when it is not known yet.
+Every theme has a dark and light mode. A new browser starts in **Professional · Dark**. Moonlit Neko calls its dark and light modes **Neko night** and **Lamplight**.
+
+Professional-style layouts pair status colors with shapes. A **circle** means healthy, a **triangle** means attention needed, a **square** means a failure, and a **ring** means the status is unknown.
 
 ## Change the theme
 
-1. Open **Themes** in the dashboard's menu. Every theme is shown as a card, with a small picture of it in dark and light.
-2. Press a theme's picture. The dashboard changes at once.
+1. Open **Themes** from the dashboard menu.
+2. Select a theme preview. The dashboard updates immediately.
 
-**Settings** (the ⚙ button at the top right), under **Theme**, has the same list.
+You can also choose a theme under **Settings** → **Theme**.
 
 ## Switch between dark and light
 
-- Press the ☾ / ☀ button at the top right, or
-- open **Settings** and choose under **Appearance**: dark, light, or **Same as this device** to follow your phone or computer.
-
-Settings also has the text size and, in Moonlit Neko, the cat's animation.
+Use the moon or sun button at the top right for a quick switch. For a persistent preference, open **Settings** → **Appearance** and choose **Dark**, **Light**, or **Same as this device**. Settings also controls text size and, in Moonlit Neko, cat animation.
 
 ## Where your choice is kept
 
-- **Through Tailscale**, the server remembers your choice for you. It follows you to every device you open the dashboard on through Tailscale.
-- **In the server's own browser**, the server remembers it too.
-- **On the home network**, the dashboard cannot tell who you are, so each browser keeps its own choice.
+| How you open the dashboard | Where it saves your appearance |
+| --- | --- |
+| Through Tailscale | On the server. Preferences follow you across devices using your Tailscale identity. |
+| On the server itself | On the server. |
+| Over your home network | In the current browser. |
 
-The **Themes** page says which of these applies to the device you are using. The server keeps only your theme, light or dark, text size and the cat's animation; nothing else changes.
+The **Themes** page identifies which rule applies. Saved appearance preferences cover the theme, light or dark mode, text size, and cat animation.
 
 ## The setup window
 
-The setup window has the same two looks. It starts in Professional, dark. The ☾ / ☀ button at its top right switches between dark and light, and the ◐ button switches to Moonlit Neko's colours and back. The browser remembers your choice for the setup window separately from the dashboard.
+The setup window starts in Professional, dark. Its moon or sun button changes light and dark mode, and its half-circle button switches between Professional and Moonlit Neko colors. The browser saves setup-window preferences separately.
 
 ## Read more
 
-- [DASHBOARD.md, Themes](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/DASHBOARD.md#themes)
+[Dashboard guide · Themes](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/DASHBOARD.md#themes)

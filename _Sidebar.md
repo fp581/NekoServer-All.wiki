@@ -1,19 +1,19 @@
-**[Home](Home)**
+**[NekoServer wiki](Home)**
 
-**Using NekoServer**
+**Get started**
 
 - [Install and setup](Install-and-setup)
-- [Themes](Themes)
-- [Backup cards](Backup-cards)
-- [Family Nest](Family-Nest) (2.0.0)
 - [Stable and beta](Stable-and-beta)
 
-**For developers**
+**Use your server**
+
+- [Themes](Themes)
+- [Backup cards](Backup-cards)
+- [Family Nest · 2.0 prerelease](Family-Nest)
+
+**Project**
 
 - [Architecture](Architecture)
-
-**Links**
-
-- [Repository](https://github.com/fp581/NekoServer-All)
+- [Source code](https://github.com/fp581/NekoServer-All)
 - [Releases](https://github.com/fp581/NekoServer-All/releases)
-- [Issues](https://github.com/fp581/NekoServer-All/issues)
+- [Issue tracker](https://github.com/fp581/NekoServer-All/issues)
