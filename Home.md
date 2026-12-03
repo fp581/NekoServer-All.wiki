@@ -3,7 +3,7 @@
 Turn a Linux PC into a private home server for photos, films, music, and files. Guided setup installs the apps you choose, creates their accounts, configures backups, and gives you one dashboard. Reach your server from your devices through Tailscale, without opening ports on your router.
 
 **Stable** · [v1.2.8](https://github.com/fp581/NekoServer-All/releases/tag/v1.2.8)  
-**Prerelease** · [v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) introduces [Family Nest](Family-Nest) backups.
+**Prerelease** · [v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) includes [Family Nest](Family-Nest) backups and restores.
 
 ## Start here
 
@@ -32,14 +32,14 @@ Turn a Linux PC into a private home server for photos, films, music, and files. 
 
 | Guide | What you’ll find |
 | --- | --- |
-| [Install manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/README.md) | Requirements, installation, everyday use, and removal |
-| [Guided setup](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GUIDED-SETUP.md) | Every setup screen and what each choice does |
-| [Dashboard](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/DASHBOARD.md) | Dashboard pages, PIN, and appearance |
-| [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/BACKUP-CARDS.md) | Card setup, rotation, and verification |
-| [Maintenance](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/MONTHLY-MAINTENANCE.md) | Monthly checks, app updates, and NekoServer upgrades |
-| [Recovery](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/RECOVERY.md) | Restore files or rebuild after losing a drive |
-| [Remote access](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/GATEWAY.md) | Private app addresses at home and away |
-| [Support matrix](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/SUPPORT.md) | Tested, experimental, and unsupported configurations |
+| [Install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/README.md) | Requirements, installation, everyday use, and removal |
+| [Guided setup](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GUIDED-SETUP.md) | Every setup screen and what each choice does |
+| [Dashboard](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/DASHBOARD.md) | Dashboard pages, PIN, and appearance |
+| [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/BACKUP-CARDS.md) | Card setup, rotation, and verification |
+| [Maintenance](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/MONTHLY-MAINTENANCE.md) | Monthly checks, app updates, and NekoServer upgrades |
+| [Recovery](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/RECOVERY.md) | Restore files or rebuild after losing a drive |
+| [Remote access](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GATEWAY.md) | Private app addresses at home and away |
+| [Support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/SUPPORT.md) | Tested, experimental, and unsupported configurations |
 
 ## For developers
 
@@ -49,4 +49,4 @@ Turn a Linux PC into a private home server for photos, films, music, and files. 
 
 ## Licence
 
-NekoServer is free software under the [GNU General Public License, version 3](https://github.com/fp581/NekoServer-All/blob/main/LICENSE).
+The current repository publishes NekoServer under the [GNU General Public License, version 3](https://github.com/fp581/NekoServer-All/blob/main/LICENSE). GitHub records the addition of that license after the v1.2.8 tag. [Compare v1.2.8 with main](https://github.com/fp581/NekoServer-All/compare/v1.2.8...main)
