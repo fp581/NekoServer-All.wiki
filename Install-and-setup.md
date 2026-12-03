@@ -85,7 +85,7 @@ Both show the same setup. Use either interface and keep the terminal open until 
 
 Setup prepares system packages first. It installs the selected NekoServer apps and applies your choices after you approve the review.
 
-1. **Choose apps and extras.** Choose any combination of Immich, Jellyfin, Navidrome, and Nextcloud. The optional **Also find and download new ones** switches under Movies and shows and Music are on by default and add Seerr, Sonarr, Radarr, Lidarr, Prowlarr, and qBittorrent. The other switches cover a connected TV, phone alerts, missed check-in alerts, Ask Neko, NAS storage, and [backup cards](Backup-cards). The dashboard, backup services, and Tailscale are always set up.
+1. **Choose apps and extras.** Choose any combination of Immich, Jellyfin, Navidrome, and Nextcloud. The **Also find and download new ones** switches are on by default. **Movies and shows** adds Seerr, Sonarr, and Radarr. **Music** adds Lidarr. Both use Prowlarr and qBittorrent. Other switches cover a connected TV, phone alerts, missed check-in alerts, Ask Neko, NAS storage, and [backup cards](Backup-cards). The dashboard, backup services, and Tailscale are always set up.
 2. **Choose storage.** Select the apps and media drives, the location of each library, and an optional offline backup drive. Setup shows drive size, type, usage, and its recommended choices. Use local storage for the apps drive. NAS storage for media or backups over iSCSI or NFS is experimental. [Support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/SUPPORT.md)
 3. **Add existing libraries.** Supply up to eight folders each for films, shows, and music. Use them in place or copy them into your new library.
 4. **Schedule backups.** Accept the defaults or choose your own times. Choose how many nightly snapshots to keep, from one to seven. The default is three.
@@ -161,15 +161,19 @@ After a stable upgrade from the dashboard, run `git pull` in your local `main` c
 
 ## Uninstall
 
-Run these commands from the folder you installed from:
+In the installer directory that contains `uninstall.sh`, preview the removal choices and sizes:
 
 ```bash
-cd NekoServer-All/nekoserver
 bash uninstall.sh --dry-run
+```
+
+After reviewing the preview, start the interactive uninstaller from the same directory:
+
+```bash
 sudo bash uninstall.sh
 ```
 
-The dry run previews choices and sizes. In the interactive checklist, check the selected items. NekoServer and its app containers are initially selected. Review every directory in the planned removal, then type `yes` and the exact confirmation phrase if the plan is correct.
+In the interactive checklist, check the selected items. NekoServer and its app containers are initially selected. Review every directory in the planned removal, then type `yes` and the exact confirmation phrase if the plan is correct.
 
 Uninstallation keeps your drives, installer checkout, and system packages. Your media and personal files stay on disk unless you explicitly choose to remove them.
 
