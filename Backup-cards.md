@@ -61,7 +61,7 @@ About once a year, plug in each card, open **Backup cards**, and select **Check 
 | **Card removed during a write** | Reinsert the card. The next run resumes the interrupted work. |
 | **Card is read-only** | Check the SD card’s physical lock. A card that remains read-only may be failing. |
 | **Card is lost** | Check your server and other backups for the files. Treat files on the missing card as readable by anyone who finds it. |
-| **Server rebuilt or apps drive replaced** | Insert the old cards and choose **Take these cards back**. NekoServer adopts the set and tracks files already copied. |
+| **Server rebuilt or apps drive replaced** | Insert the old cards and choose **Take these cards back** before creating a new card 1. Once the server has its own set, it can no longer adopt the old set. The old cards remain readable for recovery. |
 
 ## Get files back
 
@@ -70,7 +70,7 @@ About once a year, plug in each card, open **Backup cards**, and select **Check 
 1. Run `sudo bash install.sh --recover`.
 2. Select **Restore something from a backup** → **From backup cards**.
 3. Insert a card. Browse or search its contents, or choose all files.
-4. Choose a new destination folder. The restore writes there and leaves your apps and card data intact.
+4. Choose a new destination folder. Review the source, selected files, and free space, then confirm. The restore leaves your apps and card data intact.
 
 ### With any Linux computer
 
@@ -86,5 +86,5 @@ You can also open the stored files directly under `NekoBackup/objects/`.
 
 ## Read more
 
-- [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/BACKUP-CARDS.md)
-- [Card recovery guide](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/CARD-RECOVERY.md)
+- [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/BACKUP-CARDS.md)
+- [Card recovery guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/CARD-RECOVERY.md)
