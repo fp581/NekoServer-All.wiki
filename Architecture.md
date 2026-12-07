@@ -9,76 +9,100 @@ Run setup for an installation, configuration change, or recovery. It prepares Do
 **Setup builds the server.** It runs when you install, change a setting, or upgrade, and then it is done.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "-apple-system, Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "14px", "primaryColor": "#ffffff", "primaryTextColor": "#1b2330", "primaryBorderColor": "#8a94a6", "lineColor": "#6b7785", "clusterBkg": "#f4f6f9", "clusterBorder": "#c9d0da", "titleColor": "#1b2330", "edgeLabelBackground": "#ffffff"}, "flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 56, "padding": 12}}}%%
 flowchart LR
-    Terminal["A terminal<br/>on the server"] --> Install["install.sh<br/>checks, setup lock,<br/>runtime build"]
-    Install --> Ask["Questions<br/>wizard.py, guided_setup.py,<br/>setup window"]
-    Ask --> Config[("my-config.json<br/>your answers")]
-    Config --> Steps["installer.py<br/>runs each step<br/>in modules/"]
-    Button["Dashboard:<br/>Upgrade, Add apps (2.0)"] --> Upgrade["upgrade.py, add_apps.py (2.0)<br/>run setup again, rollback"]
-    Upgrade --> Steps
-    Steps --> Apps["Docker apps<br/>compose files, accounts,<br/>connections between apps"]
-    Steps --> Units["systemd<br/>nekoserver-* services<br/>and timers"]
-    Steps --> Gateway["Private gateway<br/>Tailscale serve, Caddy"]
-    Steps --> Drives["Drives<br/>mounts, folders,<br/>backup places"]
-    Steps --> Settings[("/etc/nekoserver-*<br/>runtime settings")]
+    Terminal(["A terminal<br/>on the server"]):::person
+    Button(["The dashboard:<br/>Upgrade, Add apps (2.0)"]):::person
+
+    subgraph setup["Setup (Python)"]
+        direction LR
+        Install["<b>install.sh</b><br/>checks, setup lock,<br/>runtime build"]:::setup
+        Ask["<b>Questions</b><br/>wizard.py, guided_setup.py,<br/>setup window"]:::setup
+        Config[("<b>my-config.json</b><br/>your answers")]:::store
+        Again["<b>upgrade.py, add_apps.py</b><br/>run setup again,<br/>roll back if it fails"]:::setup
+        Steps["<b>installer.py</b><br/>runs each step<br/>in modules/"]:::setup
+    end
+
+    subgraph built["What setup builds"]
+        direction TB
+        Apps["<b>Docker apps</b><br/>compose files, accounts,<br/>connections between apps"]:::app
+        Units["<b>systemd</b><br/>nekoserver-* services and timers"]:::run
+        Gateway["<b>Private gateway</b><br/>Tailscale serve, Caddy"]:::run
+        Drives[("<b>Drives</b><br/>mounts, folders, backup places")]:::store
+        Settings[("<b>/etc/nekoserver-*</b><br/>runtime settings")]:::store
+    end
+
+    Terminal --> Install --> Ask --> Config --> Steps
+    Button --> Again --> Steps
+    Steps --> Apps & Units & Gateway & Drives & Settings
+    classDef person fill:#1b2330,stroke:#1b2330,color:#ffffff
+    classDef setup fill:#e8f0fe,stroke:#3b6fd8,color:#16284f
+    classDef run fill:#ece9fb,stroke:#6a55c7,color:#231a52
+    classDef app fill:#e1f4ee,stroke:#1f8a6a,color:#0c3a2c
+    classDef store fill:#fdf1d6,stroke:#b9800f,color:#4a3300
+    classDef out fill:#eceff3,stroke:#6b7785,color:#1b2330,stroke-dasharray: 4 3
 ```
 
 **The running server.** After setup, systemd keeps the dashboard up and starts each job on its schedule. Everything in the two middle boxes is one program, `nekoserver-runtime`.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "-apple-system, Segoe UI, Helvetica, Arial, sans-serif", "fontSize": "14px", "primaryColor": "#ffffff", "primaryTextColor": "#1b2330", "primaryBorderColor": "#8a94a6", "lineColor": "#6b7785", "clusterBkg": "#f4f6f9", "clusterBorder": "#c9d0da", "titleColor": "#1b2330", "edgeLabelBackground": "#ffffff"}, "flowchart": {"curve": "basis", "nodeSpacing": 28, "rankSpacing": 56, "padding": 12}}}%%
 flowchart TB
-    Devices["Your phones and computers"]
+    Devices(["Your phones<br/>and computers"]):::person
 
-    subgraph gateway["Private HTTPS gateway"]
-        Tailnet["Tailscale serve<br/>your devices, anywhere"]
-        Lan["Caddy<br/>your home network"]
+    subgraph front["How you reach it"]
+        direction LR
+        Gateway["<b>Private HTTPS gateway</b><br/>Tailscale serve: your devices, anywhere<br/>Caddy: your home network"]:::run
+        Serve["<b>Dashboard web server</b><br/>serve.rs<br/>shows, changes nothing"]:::run
+        Control["<b>Control service</b><br/>control.rs<br/>asks for the PIN, then acts"]:::run
     end
 
-    subgraph dashboard["Dashboard"]
-        Serve["Web server<br/>serve.rs<br/>shows, changes nothing"]
-        Control["Control service<br/>control.rs<br/>asks for the PIN, acts"]
+    subgraph jobs["Jobs systemd starts on a schedule"]
+        direction LR
+        Collect["<b>Readings and alerts</b><br/>every few minutes<br/>collect.rs, notify.rs"]:::run
+        Updates["<b>App updates, monthly check</b><br/>daily, weekly, monthly<br/>updates.rs, maintenance.rs"]:::run
+        Backups["<b>Backups</b><br/>nightly and weekly<br/>app_snapshot.rs, host_snapshot.rs, backup.rs"]:::run
+        System["<b>Linux package check</b><br/>daily<br/>system_check.rs"]:::run
+        Nest["<b>Family Nest</b> (2.0)<br/>every 10 minutes<br/>nest/"]:::run
     end
 
-    subgraph jobs["Jobs systemd starts on a schedule (all in nekoserver-runtime)"]
-        Collect["Every few minutes<br/>readings and alerts<br/>collect.rs, notify.rs"]
-        Backups["Nightly and weekly<br/>backups<br/>app_snapshot.rs, host_snapshot.rs, backup.rs"]
-        Updates["Daily, weekly, monthly<br/>app updates and the monthly check<br/>updates.rs, maintenance.rs"]
-        System["Daily<br/>Linux package check<br/>system_check.rs"]
-        Nest["Every 10 minutes (2.0)<br/>Family Nest backups<br/>nest/"]
-    end
-
-    subgraph apps["Docker apps, listening on the server only"]
-        Media["Jellyfin, Navidrome"]
-        Photos["Immich"]
-        Files["Nextcloud"]
-        Downloads["Seerr, Sonarr, Radarr, Lidarr,<br/>Prowlarr, qBittorrent"]
+    subgraph apps["Docker apps (reachable only through the gateway)"]
+        direction LR
+        Media["Jellyfin, Navidrome"]:::app
+        Photos["Immich"]:::app
+        Files["Nextcloud"]:::app
+        Downloads["Seerr, Sonarr, Radarr, Lidarr,<br/>Prowlarr, qBittorrent"]:::app
     end
 
     subgraph drives["Drives"]
-        Ssd[("Apps drive<br/>app data, compose files,<br/>job reports, secrets")]
-        Hdd[("Media drive<br/>libraries, files, backups")]
-        Usb[("Offline USB drive<br/>weekly copy")]
+        direction LR
+        Ssd[("<b>Apps drive</b><br/>app data, compose files,<br/>job reports, secrets")]:::store
+        Hdd[("<b>Media drive</b><br/>libraries, files, backups")]:::store
+        Usb[("<b>Offline USB drive</b><br/>weekly copy")]:::store
     end
 
-    Outside["Outside the server<br/>GitHub releases, phone alerts,<br/>outage check, another household's nest"]
+    Outside["<b>Outside the server</b><br/>GitHub releases, phone alerts,<br/>outage check, another household's nest"]:::out
 
-    Devices --> gateway
-    Devices --> Serve
-    gateway --> apps
-    Serve --> Control
+    Devices --> Gateway --> apps
+    Devices --> Serve --> Control
     Control -->|"restart, update, upgrade"| apps
-    Collect -->|"status for the pages"| Serve
-    System --> Serve
-    Collect -->|reads| apps
+    Serve -->|"shows the status they write"| jobs
+    Collect -->|"reads"| apps
     Updates -->|"snapshot, update, verify"| apps
-    Backups --> Hdd
-    Backups --> Usb
-    apps --> Ssd
-    apps --> Hdd
-    Collect -->|alerts| Outside
-    Updates -->|"looks for releases"| Outside
-    Nest -->|"encrypted backups"| Outside
+    apps --> Ssd & Hdd
+    Backups --> Hdd & Usb
+    Collect -.->|"alerts"| Outside
+    Updates -.->|"new releases"| Outside
+    Nest -.->|"encrypted backups"| Outside
+    classDef person fill:#1b2330,stroke:#1b2330,color:#ffffff
+    classDef setup fill:#e8f0fe,stroke:#3b6fd8,color:#16284f
+    classDef run fill:#ece9fb,stroke:#6a55c7,color:#231a52
+    classDef app fill:#e1f4ee,stroke:#1f8a6a,color:#0c3a2c
+    classDef store fill:#fdf1d6,stroke:#b9800f,color:#4a3300
+    classDef out fill:#eceff3,stroke:#6b7785,color:#1b2330,stroke-dasharray: 4 3
 ```
+
+In both diagrams: blue is setup, purple is NekoServer's own services and jobs, green is the apps, yellow is storage, and the dashed box is outside the server.
 
 Every job writes its result to `reports/jobs/<job>.json` on the apps drive, which is where the dashboard reads what happened. Parts marked (2.0) are in the 2.0 release candidates.
 
