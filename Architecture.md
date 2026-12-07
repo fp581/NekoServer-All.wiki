@@ -6,18 +6,81 @@ NekoServer has two main components. The **Python installer** collects settings a
 
 Run setup for an installation, configuration change, or recovery. It prepares Docker apps, storage, the private gateway, and systemd units. After setup, systemd runs `nekoserver-runtime` for the dashboard, backups, checks, and updates. Your devices reach the apps through the gateway.
 
+**Setup builds the server.** It runs when you install, change a setting, or upgrade, and then it is done.
+
 ```mermaid
 flowchart LR
-    Setup["Python installer"] --> Apps["Docker apps"]
-    Setup --> Units["systemd services and timers"]
-    Units --> Runtime["Rust runtime"]
-    Runtime --> Apps
-    Runtime --> Storage["Apps, media, and backup drives"]
-    Devices["Your devices"] --> Gateway["Private HTTPS gateway"]
-    Gateway --> Apps
-    Devices --> Dashboard["Dashboard"]
-    Dashboard --> Runtime
+    Terminal["A terminal<br/>on the server"] --> Install["install.sh<br/>checks, setup lock,<br/>runtime build"]
+    Install --> Ask["Questions<br/>wizard.py, guided_setup.py,<br/>setup window"]
+    Ask --> Config[("my-config.json<br/>your answers")]
+    Config --> Steps["installer.py<br/>runs each step<br/>in modules/"]
+    Button["Dashboard:<br/>Upgrade, Add apps (2.0)"] --> Upgrade["upgrade.py, add_apps.py (2.0)<br/>run setup again, rollback"]
+    Upgrade --> Steps
+    Steps --> Apps["Docker apps<br/>compose files, accounts,<br/>connections between apps"]
+    Steps --> Units["systemd<br/>nekoserver-* services<br/>and timers"]
+    Steps --> Gateway["Private gateway<br/>Tailscale serve, Caddy"]
+    Steps --> Drives["Drives<br/>mounts, folders,<br/>backup places"]
+    Steps --> Settings[("/etc/nekoserver-*<br/>runtime settings")]
 ```
+
+**The running server.** After setup, systemd keeps the dashboard up and starts each job on its schedule. Everything in the two middle boxes is one program, `nekoserver-runtime`.
+
+```mermaid
+flowchart TB
+    Devices["Your phones and computers"]
+
+    subgraph gateway["Private HTTPS gateway"]
+        Tailnet["Tailscale serve<br/>your devices, anywhere"]
+        Lan["Caddy<br/>your home network"]
+    end
+
+    subgraph dashboard["Dashboard"]
+        Serve["Web server<br/>serve.rs<br/>shows, changes nothing"]
+        Control["Control service<br/>control.rs<br/>asks for the PIN, acts"]
+    end
+
+    subgraph jobs["Jobs systemd starts on a schedule (all in nekoserver-runtime)"]
+        Collect["Every few minutes<br/>readings and alerts<br/>collect.rs, notify.rs"]
+        Backups["Nightly and weekly<br/>backups<br/>app_snapshot.rs, host_snapshot.rs, backup.rs"]
+        Updates["Daily, weekly, monthly<br/>app updates and the monthly check<br/>updates.rs, maintenance.rs"]
+        System["Daily<br/>Linux package check<br/>system_check.rs"]
+        Nest["Every 10 minutes (2.0)<br/>Family Nest backups<br/>nest/"]
+    end
+
+    subgraph apps["Docker apps, listening on the server only"]
+        Media["Jellyfin, Navidrome"]
+        Photos["Immich"]
+        Files["Nextcloud"]
+        Downloads["Seerr, Sonarr, Radarr, Lidarr,<br/>Prowlarr, qBittorrent"]
+    end
+
+    subgraph drives["Drives"]
+        Ssd[("Apps drive<br/>app data, compose files,<br/>job reports, secrets")]
+        Hdd[("Media drive<br/>libraries, files, backups")]
+        Usb[("Offline USB drive<br/>weekly copy")]
+    end
+
+    Outside["Outside the server<br/>GitHub releases, phone alerts,<br/>outage check, another household's nest"]
+
+    Devices --> gateway
+    Devices --> Serve
+    gateway --> apps
+    Serve --> Control
+    Control -->|"restart, update, upgrade"| apps
+    Collect -->|"status for the pages"| Serve
+    System --> Serve
+    Collect -->|reads| apps
+    Updates -->|"snapshot, update, verify"| apps
+    Backups --> Hdd
+    Backups --> Usb
+    apps --> Ssd
+    apps --> Hdd
+    Collect -->|alerts| Outside
+    Updates -->|"looks for releases"| Outside
+    Nest -->|"encrypted backups"| Outside
+```
+
+Every job writes its result to `reports/jobs/<job>.json` on the apps drive, which is where the dashboard reads what happened. Parts marked (2.0) are in the 2.0 release candidates.
 
 ## Setup
 
