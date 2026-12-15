@@ -20,7 +20,7 @@ Every job writes its result to `reports/jobs/<job>.json` on the apps drive, whic
 
 ## Setup
 
-1. **Bootstrap.** `install.sh` checks root access, takes the setup lock, refreshes package lists, and prepares the runtime. It calls `native_runtime.py take-release-build` to try the verified release binary and uses `runtime/build.py` for a local build when needed. [Runtime build details](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/RUST-RUNTIME.md#the-releases-ready-built-runtime)
+1. **Bootstrap.** `install.sh` checks root access, takes the setup lock, refreshes package lists, and prepares the runtime. It calls `native_runtime.py take-release-build` to try the verified release binary and uses `runtime/build.py` for a local build when needed. [Runtime build details](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/RUST-RUNTIME.md#the-releases-ready-built-runtime)
 2. **Collect answers.** `wizard.py` and `guided_setup.py` handle questions defined in `questions.py`. `setup_gui.py` and `setup-gui/` provide the browser interface. Answers are saved to `my-config.json` beside the installer.
 3. **Apply configuration.** `installer.py` calls each module’s `run()` in dependency order using `DEPENDENCIES`. Modules configure storage, Docker, apps, backups, the gateway, and dashboard. They write runtime settings under `/etc/nekoserver-*` and install systemd units.
 4. **Record progress.** Setup records completed steps for resuming and keeps a release copy under `installer/releases/v<version>/` on the apps drive for rollback.
@@ -51,7 +51,7 @@ Job results go to `reports/jobs/<job>.json` on the apps drive. The dashboard use
 
 ## Reaching the apps
 
-App backends listen on `127.0.0.1`. The gateway publishes selected apps through `tailscale serve` (`modules/gateway_tailnet.py`) and can give those apps LAN addresses via Caddy (`modules/gateway_lan.py`). Administrative download apps stay on loopback. The dashboard is available locally and, when enabled, over Tailscale. [Remote access guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GATEWAY.md)
+App backends listen on `127.0.0.1`. The gateway publishes selected apps through `tailscale serve` (`modules/gateway_tailnet.py`) and can give those apps LAN addresses via Caddy (`modules/gateway_lan.py`). Administrative download apps stay on loopback. The dashboard is available locally and, when enabled, over Tailscale. [Remote access guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/GATEWAY.md)
 
 ## Updates and upgrades
 
@@ -61,7 +61,7 @@ App backends listen on `127.0.0.1`. The gateway publishes selected apps through 
 | **Linux package check** | The **System** tab displays information gathered daily by `nekoserver-system-check.timer`, which runs the runtime's `system-check` command (`system_check.rs`). Administrators apply OS updates using the distribution’s tools. Setup also manages its own dependencies and performs a full system update when run from a terminal on Arch. |
 | **NekoServer upgrade** | `upgrade.py` downloads and applies the new release using saved settings. It checks previously working steps and rolls back to the retained release on failure. `/etc/nekoserver-backups/upgrade.json` records progress for recovery after interruption. Dashboard upgrades leave Linux packages to the administrator. |
 
-[v1.2.8 maintenance guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/MONTHLY-MAINTENANCE.md#system-updates)
+[v1.2.8 maintenance guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/MONTHLY-MAINTENANCE.md#system-updates)
 
 ## Family Nest
 
@@ -95,4 +95,4 @@ For the features still in development, see the [Family Nest release status](Fami
 
 Shared paths, ports, and app definitions live in `runtime/src/shared.json`, which setup and the runtime both read.
 
-[Browse stable source](https://github.com/fp581/NekoServer-All/tree/v1.2.8/nekoserver) · [Browse prerelease source](https://github.com/fp581/NekoServer-All/tree/v2.0.0-rc.2/nekoserver) · [Contributing guide](https://github.com/fp581/NekoServer-All/blob/main/CONTRIBUTING.md)
+[Browse stable source](https://github.com/fp581/NekoServer-All/tree/v1.2.10/nekoserver) · [Browse prerelease source](https://github.com/fp581/NekoServer-All/tree/v2.0.0-rc.2/nekoserver) · [Contributing guide](https://github.com/fp581/NekoServer-All/blob/main/CONTRIBUTING.md)

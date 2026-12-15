@@ -33,14 +33,14 @@ Turn a Linux PC into a private home server for photos, films, music, and files. 
 
 | Guide | What you’ll find |
 | --- | --- |
-| [Install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/README.md) | Requirements, installation, everyday use, and removal |
-| [Guided setup](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GUIDED-SETUP.md) | Every setup screen and what each choice does |
-| [Dashboard](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/DASHBOARD.md) | Dashboard pages, PIN, and appearance |
-| [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/BACKUP-CARDS.md) | Card setup, rotation, and verification |
-| [Maintenance](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/MONTHLY-MAINTENANCE.md) | Monthly checks, app updates, and NekoServer upgrades |
-| [Recovery](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/RECOVERY.md) | Restore files or rebuild after losing a drive |
-| [Remote access](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GATEWAY.md) | Private app addresses at home and away |
-| [Support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/SUPPORT.md) | Tested, experimental, and unsupported configurations |
+| [Install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/README.md) | Requirements, installation, everyday use, and removal |
+| [Guided setup](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/GUIDED-SETUP.md) | Every setup screen and what each choice does |
+| [Dashboard](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/DASHBOARD.md) | Dashboard pages, PIN, and appearance |
+| [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/BACKUP-CARDS.md) | Card setup, rotation, and verification |
+| [Maintenance](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/MONTHLY-MAINTENANCE.md) | Monthly checks, app updates, and NekoServer upgrades |
+| [Recovery](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/RECOVERY.md) | Restore files or rebuild after losing a drive |
+| [Remote access](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/GATEWAY.md) | Private app addresses at home and away |
+| [Support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/SUPPORT.md) | Tested, experimental, and unsupported configurations |
 
 ## For developers
 

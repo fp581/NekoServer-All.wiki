@@ -11,7 +11,7 @@ Install NekoServer on a Linux PC, finish guided setup, and connect your devices.
 | Requirement | Details |
 | --- | --- |
 | **PC** | 64-bit Intel or AMD (x86_64) that can stay on. ARM devices such as the Raspberry Pi are outside the supported hardware. |
-| **Linux** | Debian 12+, Ubuntu 24.04+ and compatible derivatives, Arch Linux or Nyarch, Fedora 42+, RHEL 10+, Rocky Linux 10+, AlmaLinux 10+, CentOS Stream 10+, openSUSE Leap 16+, Tumbleweed, or Slowroll. Test coverage varies: 2.0 has been installed and run for real on Ubuntu, Debian, Fedora and CachyOS; on openSUSE and RHEL it is written and unit-tested but not yet run end to end, so try it on a spare PC first. Setup requires systemd 247 or newer and stops on systems with SELinux in enforcing mode. Check the [support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/SUPPORT.md) and [installer checks](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/install.sh). |
+| **Linux** | Debian 12+, Ubuntu 24.04+ and compatible derivatives, Arch Linux or Nyarch, Fedora 42+, RHEL 10+, Rocky Linux 10+, AlmaLinux 10+, CentOS Stream 10+, openSUSE Leap 16+, Tumbleweed, or Slowroll. Test coverage varies: 2.0 has been installed and run for real on Ubuntu, Debian, Fedora and CachyOS; on openSUSE and RHEL it is written and unit-tested but not yet run end to end, so try it on a spare PC first. Setup requires systemd 247 or newer and stops on systems with SELinux in enforcing mode. Check the [support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/SUPPORT.md) and [installer checks](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/install.sh). |
 | **Memory** | At least 8 GB. Apps use about 2 GB at idle. Photo indexing and video transcoding use more. |
 | **Storage** | At least one formatted drive. ext4 is recommended. For a single-drive installation on the system disk, allow about 70 GB for apps and media. |
 | **Internet and system disk space** | Internet access and 5 GB free for packages. |
@@ -25,7 +25,7 @@ Install NekoServer on a Linux PC, finish guided setup, and connect your devices.
 
 The repository guides sometimes call the apps drive the “SSD” and the media drive the “HDD” regardless of hardware.
 
-The weekly USB backup uses the drive selected in setup. It excludes Nextcloud group folders, previews, trash, and caches. [Storage and backup guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/STORAGE.md)
+The weekly USB backup uses the drive selected in setup. It excludes Nextcloud group folders, previews, trash, and caches. [Storage and backup guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/STORAGE.md)
 
 > [!WARNING]
 > NekoServer uses drives you have already formatted. Formatting erases everything on the selected drive. Verify the drive before formatting it.
@@ -86,7 +86,7 @@ Both show the same setup. Use either interface and keep the terminal open until 
 Setup prepares system packages first. It installs the selected NekoServer apps and applies your choices after you approve the review.
 
 1. **Choose apps and extras.** Choose any combination of Immich, Jellyfin, Navidrome, and Nextcloud. The **Also find and download new ones** switches are on by default. **Movies and shows** adds Seerr, Sonarr, and Radarr. **Music** adds Lidarr. Both use Prowlarr and qBittorrent. Other switches cover a connected TV, phone alerts, missed check-in alerts, Ask Neko, NAS storage, and [backup cards](Backup-cards). The dashboard, backup services, and Tailscale are always set up.
-2. **Choose storage.** Select the apps and media drives, the location of each library, and an optional offline backup drive. Setup shows drive size, type, usage, and its recommended choices. Use local storage for the apps drive. NAS storage for media or backups over iSCSI or NFS is experimental. [Support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/SUPPORT.md)
+2. **Choose storage.** Select the apps and media drives, the location of each library, and an optional offline backup drive. Setup shows drive size, type, usage, and its recommended choices. Use local storage for the apps drive. NAS storage for media or backups over iSCSI or NFS is experimental. [Support matrix](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/SUPPORT.md)
 3. **Add existing libraries.** Supply up to eight folders each for films, shows, and music. Use them in place or copy them into your new library.
 4. **Schedule backups.** Accept the defaults or choose your own times. Choose how many nightly snapshots to keep, from one to seven. The default is three.
 5. **Set logins.** Let setup generate app passwords, an eight-digit dashboard PIN, and a shared-folder password, or enter your own logins and a six- to eight-digit PIN. In manual setup you can leave the PIN blank. Actions that require a PIN remain unavailable until you set one. On the first install, both options require a separate backup password of at least eight characters.
@@ -95,7 +95,7 @@ Setup prepares system packages first. It installs the selected NekoServer apps a
 > [!IMPORTANT]
 > Keep the backup password somewhere safe. It protects the backed-up app credentials and is required to restore them on a new server. NekoServer cannot retrieve it for you.
 
-Generated email-style app logins use `@server.invalid` and cannot receive recovery email. To use email recovery, choose your own address and configure mail in the app. [App accounts and passwords](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/ACCOUNT-SETUP.md)
+Generated email-style app logins use `@server.invalid` and cannot receive recovery email. To use email recovery, choose your own address and configure mail in the app. [App accounts and passwords](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/ACCOUNT-SETUP.md)
 
 ### The installation
 
@@ -118,7 +118,7 @@ Generated email-style app logins use `@server.invalid` and cannot receive recove
 
 ## After setup
 
-Open **NekoServer Dashboard** from the app menu or use the local address shown at the end of setup. The default is `http://127.0.0.1:8787`. If that port is busy, setup can choose a free port from **8788–8799**. On your phone or laptop, use the private Tailscale address shown in setup, such as `https://yourserver.tailXXXX.ts.net:8448`. [Dashboard guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/DASHBOARD.md)
+Open **NekoServer Dashboard** from the app menu or use the local address shown at the end of setup. The default is `http://127.0.0.1:8787`. If that port is busy, setup can choose a free port from **8788–8799**. On your phone or laptop, use the private Tailscale address shown in setup, such as `https://yourserver.tailXXXX.ts.net:8448`. [Dashboard guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/DASHBOARD.md)
 
 | App | Client | Tailscale HTTPS port |
 | --- | --- | --- |
@@ -129,15 +129,15 @@ Open **NekoServer Dashboard** from the app menu or use the local address shown a
 | Nextcloud | Nextcloud | `8447` |
 | Dashboard | Browser | `8448` |
 
-On the home network, use the LAN app menu at the address setup displays, for example `https://192.168.1.20:8442`. Occupied LAN ports can be reassigned within **8450–8499**. Devices using the LAN addresses need to trust the server’s public root certificate. The dashboard’s remote route uses Tailscale. Sonarr, Radarr, Lidarr, Prowlarr, and qBittorrent stay on the server itself. [Remote access guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GATEWAY.md)
+On the home network, use the LAN app menu at the address setup displays, for example `https://192.168.1.20:8442`. Occupied LAN ports can be reassigned within **8450–8499**. Devices using the LAN addresses need to trust the server’s public root certificate. The dashboard’s remote route uses Tailscale. Sonarr, Radarr, Lidarr, Prowlarr, and qBittorrent stay on the server itself. [Remote access guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/GATEWAY.md)
 
 To look up an app login, select **Show login** on the finishing screen or run the command it lists. For example, on a default v1.2.8 installation:
 
 ```bash
-sudo python3 /srv/nekoserver/installer/releases/v1.2.8/account-setup.py show jellyfin
+sudo python3 /srv/nekoserver/installer/releases/v1.2.10/account-setup.py show jellyfin
 ```
 
-Scheduled backups start automatically. For shared folders, family logins, and everyday use, see the [install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/README.md#using-your-server).
+Scheduled backups start automatically. For shared folders, family logins, and everyday use, see the [install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/README.md#using-your-server).
 
 ## Run setup again
 
@@ -178,9 +178,9 @@ In the interactive checklist, check the selected items. NekoServer and its app c
 Uninstallation keeps your drives, installer checkout, and system packages. Your media and personal files stay on disk unless you explicitly choose to remove them.
 
 > [!IMPORTANT]
-> If you plan to reinstall Immich or Nextcloud and keep the existing library usable, preserve the **apps’ data on the SSD** as well as the photos or files. The databases live in the apps’ data. Without them, a new installation can show an empty library even while the old files remain on disk. [Uninstall and reinstall details](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/README.md#uninstalling)
+> If you plan to reinstall Immich or Nextcloud and keep the existing library usable, preserve the **apps’ data on the SSD** as well as the photos or files. The databases live in the apps’ data. Without them, a new installation can show an empty library even while the old files remain on disk. [Uninstall and reinstall details](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/README.md#uninstalling)
 
 ## Read more
 
-- [Guided setup](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/GUIDED-SETUP.md)
-- [Install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/README.md)
+- [Guided setup](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/GUIDED-SETUP.md)
+- [Install manual](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/README.md)

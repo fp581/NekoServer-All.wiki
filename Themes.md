@@ -43,4 +43,4 @@ The setup window starts in Professional, dark. Its moon or sun button changes li
 
 ## Read more
 
-[Dashboard guide · Themes](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/DASHBOARD.md#themes)
+[Dashboard guide · Themes](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/DASHBOARD.md#themes)

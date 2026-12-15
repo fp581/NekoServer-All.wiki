@@ -24,7 +24,7 @@ Use **v1.2.5 or later** to move to the current 2.0 prerelease. The **Join the be
 
 NekoServer checks for releases daily. Select **Check for updates** to look now. To upgrade, review the release notes under **Updates** → **NekoServer**, then select **Upgrade NekoServer** and enter your dashboard PIN. The progress bar is available on the v1.2.8 and v2.0.0-rc.2 dashboards. It shows download, runtime preparation, setup, and verification. You can close the dashboard while the upgrade runs.
 
-Automatic NekoServer upgrades are on by default. A release becomes eligible after the configured waiting period (seven days from first detection by default). The weekly update job applies it after the app update phase succeeds. Set `nekoserver_auto_upgrade` to `false` under `maintenance` in `my-config.json` to keep upgrades manual. [Maintenance guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/MONTHLY-MAINTENANCE.md#upgrading-nekoserver-itself)
+Automatic NekoServer upgrades are on by default. A release becomes eligible after the configured waiting period (seven days from first detection by default). The weekly update job applies it after the app update phase succeeds. Set `nekoserver_auto_upgrade` to `false` under `maintenance` in `my-config.json` to keep upgrades manual. [Maintenance guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/MONTHLY-MAINTENANCE.md#upgrading-nekoserver-itself)
 
 ## What an upgrade does
 
@@ -36,5 +36,5 @@ Automatic NekoServer upgrades are on by default. A release becomes eligible afte
 
 ## Read more
 
-- [Maintenance guide · Upgrading NekoServer](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/MONTHLY-MAINTENANCE.md#upgrading-nekoserver-itself)
+- [Maintenance guide · Upgrading NekoServer](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/MONTHLY-MAINTENANCE.md#upgrading-nekoserver-itself)
 - [Changelog](https://github.com/fp581/NekoServer-All/blob/main/CHANGELOG.md)

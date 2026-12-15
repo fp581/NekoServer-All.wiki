@@ -86,5 +86,5 @@ You can also open the stored files directly under `NekoBackup/objects/`.
 
 ## Read more
 
-- [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/BACKUP-CARDS.md)
-- [Card recovery guide](https://github.com/fp581/NekoServer-All/blob/v1.2.8/nekoserver/CARD-RECOVERY.md)
+- [Backup cards manual](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/BACKUP-CARDS.md)
+- [Card recovery guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/CARD-RECOVERY.md)
