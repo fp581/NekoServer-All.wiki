@@ -2,8 +2,8 @@
 
 Turn a Linux PC into a private home server for photos, films, music, and files. Guided setup installs the apps you choose, creates their accounts, configures backups, and gives you one dashboard. Reach your server from your devices through Tailscale, without opening ports on your router.
 
-**Stable** · [v1.2.8](https://github.com/fp581/NekoServer-All/releases/tag/v1.2.8)  
-**Prerelease** · [v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) includes [Family Nest](Family-Nest) backups and restores.
+**Stable** · [v1.2.10](https://github.com/fp581/NekoServer-All/releases/tag/v1.2.10)  
+**Prerelease** · [v2.0.0-rc.11](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.11) includes [Family Nest](Family-Nest) backups and restores.
 
 ## Start here
 
@@ -14,6 +14,7 @@ Turn a Linux PC into a private home server for photos, films, music, and files. 
 | Keep a copy of photos and documents on removable storage | [Backup cards](Backup-cards) |
 | Back up to a trusted household over Tailscale | [Family Nest](Family-Nest) |
 | Upgrade, join the beta, or return to the stable channel | [Stable and beta](Stable-and-beta) |
+| See what is planned for the next releases | [Roadmap](Roadmap) |
 
 ![NekoServer guided setup in the browser](https://raw.githubusercontent.com/fp581/NekoServer-All/main/docs/media/setup-window.webp)
 

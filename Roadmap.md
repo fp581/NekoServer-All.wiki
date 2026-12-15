@@ -1,0 +1,163 @@
+# Roadmap
+
+Where NekoServer is going, release by release. **2.0 is in final testing. Everything after it is a plan, not a promise:** the order is settled, the details are not, and what people run into once 2.0 is out may move things.
+
+NekoServer has one aim through all of it: a home server that an ordinary family can own. That means it sets itself up, looks after itself, and tells you in plain words when it needs you.
+
+## At a glance
+
+| Release | What it is for | What a family gets | Where it stands |
+| --- | --- | --- | --- |
+| **2.0** | Two households backing each other up, adding apps later, and a server that holds on a bad day | Family Nest, the Add apps page, a reworked setup and dashboard | In final testing |
+| **2.1** | The everyday jobs, without a terminal | Drives per app, bring back one file from a backup, remove an app, a downloadable installer | Planned next |
+| **2.5** | An account for each family member | One sign-in for all of a person's apps, private photos | Planned |
+| **3.0** | Pro mode | Add any app and have the server look after it | Planned |
+| **3.1** | The rescue USB drive | Boot from a stick and a destroyed system rebuilds itself | Planned |
+
+Each release is built on the one before it, so a release starts only when the previous one is solid.
+
+## 2.0: Family Nest, Add apps and a dependable server
+
+2.0 is a large step from 1.2.
+
+**What is in it**
+
+- **[Family Nest](Family-Nest).** Two households join each other's servers over a private Tailscale network and keep encrypted backups for each other. Each household gets a size-limited slot on the other's server. Files are encrypted before they leave, so the household that keeps them cannot browse or open them from its dashboard or its folders; its server does hold a key for removing old backups, so choose a household you trust. A backup cannot be deleted from the side that made it.
+- **A shared family media library** between the two households, on its own identity, so access to it opens nothing else.
+- **The Add apps page.** Add an app or an extra after setup, installed and connected to the other apps the way setup does it.
+- **A reworked setup, dashboard and background jobs.**
+- **A safe way up from 1.2.** The stable release 1.2.10 is the bridge: update to it first, then to 2.0.
+
+**How it was made dependable**
+
+The release candidates add no features. Their job is to make everything above hold on a bad day: a power cut during a backup, a drive that is unplugged, an update that fails.
+
+- Nineteen rounds of bug hunting found and fixed more than 750 problems. Each fix has a test and a second review.
+- The last round was done by running the server, not by reading its code: on two test machines, with real apps, real upgrades, power cuts, failed updates and two households backing up to each other. It found things the reading never did.
+- Every release is installed, upgraded from three older versions and checked with the real apps on GitHub's machines before it is published.
+
+**What is left before 2.0.0**
+
+1. **A security review**, with its results published: every dashboard route checked for sign-in, the libraries NekoServer depends on audited, automatic security scanners in the project's checks, and a review of how saved app logins are stored.
+2. **A threat-model page**: what can be reached from where, where passwords live, and how automatic sign-in works.
+3. **A soak**: several days on test machines with every schedule sped up and every app in use.
+
+2.0.0 is released when those pass, not on a date.
+
+## 2.1: the everyday jobs, without a terminal
+
+2.1 is the release a family sees. Its aim is that ordinary jobs no longer need a terminal.
+
+### Drives
+
+- **Drives per app, on the dashboard.** Each app's data gets its own controls: add a drive, replace a drive (the data moves across), and delete. Delete removes files, so it explains what will be lost twice: under the button, and again in the confirmation.
+- **A guided "a drive is broken" page.** When a drive is gone for good, one page says which drive it is, what was on it, which backups exist, what will come back and what will not, and offers a button to prepare a new drive and start the restore.
+- **Drive health checks on a schedule, in plain words.** A monthly self-test of each drive. Warnings say what to do first: "check the cable" when only connection errors grow, "replace the drive" when the drive itself is failing.
+- **Add protection to a single media drive.** Plug in a second disk, press a button, and films and backups survive one drive failing.
+- **Setup prepares a brand-new empty drive itself**, so a beginner need not type a format command. It never offers a disk that holds files.
+
+### Backups
+
+- **Look inside a backup and bring back one file.** On the Backups page, pick a past backup, browse its folders and press Bring back on one file or folder. The restore always goes into a new folder and never replaces anything.
+- **Encrypted backup cards.** Today a [backup card](Backup-cards) is a plain copy that anyone holding it can read. In 2.1 a card is encrypted with a passphrase and can still be recovered without the server.
+- **Off-site backup without a second household.** Family Nest sends encrypted backups to another family's NekoServer. 2.1 adds a cloud storage bucket as a second destination, with the same schedule and checks.
+- **Family Nest, kinder to both households.** Both are told a day early when the next backup will not fit. When a slot is removed, the other household's dashboard and phone say so within minutes.
+- **Alerts that are hard to miss.** The dashboard says plainly when a failed backup or a drive warning has no way to reach a phone.
+- **A printable "if the server is lost" sheet.** One page for a drawer: where the backup password is kept, which backup drives and cards exist, and the first steps to take. It says where to find each secret and does not print the secrets themselves.
+
+### Apps
+
+- **Remove an app from the dashboard.** A Remove button that takes the app away and keeps its data.
+- **Gentle app restarts and a memory warning.** Some apps slowly use more memory. The server restarts such an app at a quiet time and warns when memory runs short. It sets no hard memory limits, because those make apps crash.
+- **Home Assistant** as an app, for smart-home devices: installed, updated with undo, backed up and shown on the dashboard like the others.
+- **Game streaming to the living-room PC**, for playing games from a gaming PC on the TV. The server installs the receiving side and explains step by step how to set up the sending side on the gaming PC.
+- **The graphics card, where there is one.** The built-in assistant and photo search use it, so they answer faster. A server without one keeps working as now.
+- **Names instead of port numbers.** Each app gets a name on your private network, and a wizard shares it with family members and TVs.
+
+### Installing and upgrading
+
+- **A downloadable installer.** One file from the release page: download it, run it, and the setup window opens. The same thing is offered as a one-line command. Installing with `git clone` and `sudo bash install.sh` stays supported and tested for people who prefer it.
+- **The self-healing upgrade.** Today a failed upgrade puts the old release back. If that way back fails too, a person has to step in. In 2.1 the server recovers from that by itself.
+- **Only the owner sees the dashboard.** A friend or relative with access to one app can no longer view the server's status, drives and backups.
+
+## 2.5: an account for each family member
+
+2.5 reshapes the inside of NekoServer and adds the one big feature that depends on that groundwork. It may be split into two releases when its design is done.
+
+### Family accounts with automatic sign-in
+
+- Each family member has their own NekoServer account.
+- Signing in as a member signs them into their own users in every app: their photos, their films, their files.
+- When a member is created, they choose which apps their account covers. For each app the server either makes a new user or links an account they already have.
+
+### Private photos and files
+
+- A member's photos are private by default. A shared family album holds what they choose to show everyone.
+- **The admin sees only what is shared with them.** No page, backup browser or assistant answer shows one member's private things to anyone else.
+- Each new member can choose a stronger lock: their private files are encrypted with a key only they hold, so even the server's owner cannot read them. The cost is stated before they choose: a forgotten password means those files are gone for good.
+
+### The groundwork
+
+- **Each app described once.** Today one app is named in dozens of files. In 2.5 each app has one description that every part of the server reads. Users see nothing new, but pro mode stands on it.
+- **A tested version list.** Today each app follows its makers' newest release after a week's wait, with a snapshot first and an automatic undo if it does not come back healthy. In 2.5 a server only moves to app versions that the project has run together and seen working.
+- **One queue for every job.** Backups, updates, upgrades and drive moves stand in one line with one set of rules. It stays fully automatic.
+- **One activity list with history**: what is running, what just finished, and older alerts.
+- **Access to shared folders per person**: for example, a child can watch the films but not delete them.
+
+## 3.0: pro mode
+
+Until 3.0, NekoServer installs a fixed set of apps its own way. Pro mode opens it to any app, for people who want their own without giving up what the server does for them. It is a switch in settings, off by default, so the simple server stays simple.
+
+**How an app is added.** With pro mode on, Add apps gains a card called "Add your own app" with three ways in:
+
+1. **Search.** Type the app's name; NekoServer finds the project and what to install.
+2. **Paste.** An image name or a compose file from the app's own page.
+3. **Ask the assistant.** When the AI assistant is installed and NekoServer cannot work out how to install an app, the assistant reads the project's page and drafts the form.
+
+Each way fills a short form (name, port, data folder) and shows a preview in plain words before anything is installed. The person always presses Add; the assistant never installs by itself.
+
+**What your own app gets:** a card on the dashboard, an address like the built-in apps, a place in the backups, and updates with a snapshot first and an undo if the update fails.
+
+**What it does not get:** it is not connected to the other apps automatically. That wiring (accounts, keys, libraries) is written by hand for each built-in app. The page says so plainly: your own app is looked after, not connected.
+
+**When it cannot be done,** the page says so, says why, and says what would help. It never fails silently and never installs half an app.
+
+**Guard rails.** A port already in use is caught in the form. An app that asks for full control of the server gets a double warning. An added app runs on its own network and cannot take a built-in app's name, port or folder.
+
+## 3.1: the rescue USB drive
+
+3.1 makes the system disk something that can always be rebuilt. If an update destroys the operating system, or the system disk dies, you boot the server from a USB stick and the server comes back.
+
+**How it works**
+
+1. Boot the server from the stick. For a dead disk, put a new one in first.
+2. It reinstalls the same Linux on the system disk, asking no questions.
+3. It installs NekoServer and recovers it with the settings the server saves every night.
+4. The apps and data on the other drives are picked up as they are.
+
+**It refreshes itself every month.** While the stick is plugged in, the server updates what is on it: the Linux installer, the current NekoServer release and the latest saved settings.
+
+**It must never erase the wrong disk.** It identifies the system disk from the saved record, shows which disk it will erase, and refuses when it is not certain.
+
+**Also on the stick: a memory test**, so bad memory is caught before it silently damages photos.
+
+**Also in 3.1: native packages** (.deb, .rpm and an Arch package), so NekoServer installs like any other program.
+
+## After 3.1
+
+Ideas noted, not planned:
+
+- Servers with ARM processors, such as a Raspberry Pi.
+- Translations of the dashboard and setup.
+- A read-only connection for AI tools to ask the server how it is doing.
+- More alert channels, such as Telegram and email.
+- Testing on openSUSE, which is experimental today.
+- A Linux base that cannot be changed while it runs, under NekoServer.
+
+## What could change this plan
+
+- **A release takes as long as it takes.** Nothing ships on a date; it ships when its tests pass on real machines.
+- **Sizes are estimates.** Nothing after 2.0 has a finished design yet.
+- **Real use decides.** Once 2.0 is out, what people actually run into may move items up or down this list.
+
+Have an idea or a problem? Open an [issue](https://github.com/fp581/NekoServer-All/issues). For a security problem, please use **Report a vulnerability** on the repository's Security tab instead.
