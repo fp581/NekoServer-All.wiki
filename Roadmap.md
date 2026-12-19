@@ -36,13 +36,16 @@ The release candidates add no features. Their job is to make everything above ho
 - The last round was done by running the server, not by reading its code: on two test machines, with real apps, real upgrades, power cuts, failed updates and two households backing up to each other. It found things the reading never did.
 - Every release is installed, upgraded from three older versions and checked with the real apps on GitHub's machines before it is published.
 
+**Done in the twelfth release candidate**
+
+- **A security review.** Every dashboard route is checked for sign-in by a test, the libraries NekoServer depends on are audited, and security scanners run in the project's checks every week. It found no way in for someone without access, and its fixes are in rc.12. This was the project's own review, not a test by an outside firm.
+- **A threat-model page**: [THREAT-MODEL.md](https://github.com/fp581/NekoServer-All/blob/beta/THREAT-MODEL.md) says what can be reached from where, where passwords live, which backups are encrypted, and what is not protected yet.
+
 **What is left before 2.0.0**
 
-1. **A security review**, with its results published: every dashboard route checked for sign-in, the libraries NekoServer depends on audited, automatic security scanners in the project's checks, and a review of how saved app logins are stored.
-2. **A threat-model page**: what can be reached from where, where passwords live, and how automatic sign-in works.
-3. **A soak**: several days on test machines with every schedule sped up and every app in use.
+- **A soak**: several days on test machines with every schedule sped up and every app in use.
 
-2.0.0 is released when those pass, not on a date.
+2.0.0 is released when the soak passes, not on a date.
 
 ## 2.1: the everyday jobs, without a terminal
 
