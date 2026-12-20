@@ -55,6 +55,7 @@ The release candidates add no features. Their job is to make everything above ho
 
 - **Drives per app, on the dashboard.** Each app's data gets its own controls: add a drive, replace a drive (the data moves across), and delete. Delete removes files, so it explains what will be lost twice: under the button, and again in the confirmation.
 - **A guided "a drive is broken" page.** When a drive is gone for good, one page says which drive it is, what was on it, which backups exist, what will come back and what will not, and offers a button to prepare a new drive and start the restore.
+- **Which drive failed, by name.** When a mirror loses a drive, the alert and the dashboard name the drive itself: its make, size and the serial number printed on its label, so you know which one to pull. The server remembers these while the mirror is healthy, because a dead drive can no longer be asked. Putting the new drive in and pressing one button to rebuild the mirror is already in 2.0.
 - **Drive health checks on a schedule, in plain words.** A monthly self-test of each drive. Warnings say what to do first: "check the cable" when only connection errors grow, "replace the drive" when the drive itself is failing.
 - **Add protection to a single media drive.** Plug in a second disk, press a button, and films and backups survive one drive failing.
 - **Setup prepares a brand-new empty drive itself**, so a beginner need not type a format command. It never offers a disk that holds files.
