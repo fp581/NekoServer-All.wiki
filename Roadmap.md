@@ -9,12 +9,15 @@ NekoServer has one aim through all of it: a home server that an ordinary family 
 | Release | What it is for | What a family gets | Where it stands |
 | --- | --- | --- | --- |
 | **2.0** | Two households backing each other up, adding apps later, and a server that holds on a bad day | Family Nest, the Add apps page, a reworked setup and dashboard | In final testing |
-| **2.1** | The everyday jobs, without a terminal | Drives per app, bring back one file from a backup, remove an app, a downloadable installer | Planned next |
+| **2.1** | The everyday jobs, without a terminal | A downloadable installer, remove an app, bring back one file from a backup, Immich 4 | Planned next |
+| **2.2** | Drives | A drive for each app, replacing a drive, health checks, mirroring, encrypted backups | Planned |
+| **2.3** | Backups that reach further | Encrypted backup cards, cloud backup, a kinder Family Nest | Planned |
+| **2.4** | More apps | Home Assistant, game streaming, the graphics card, names instead of port numbers | Planned |
 | **2.5** | An account for each family member | One sign-in for all of a person's apps, private photos | Planned |
 | **3.0** | Pro mode | Add any app and have the server look after it | Planned |
 | **3.1** | The rescue USB drive | Boot from a stick and a destroyed system rebuilds itself | Planned |
 
-Each release is built on the one before it, so a release starts only when the previous one is solid.
+Each release is built on the one before it, so a release starts only when the previous one is solid. The releases from 2.1 to 2.4 were first planned as one; they are four so that each is small enough to test well and each brings what people ran into in the one before.
 
 ## 2.0: Family Nest, Add apps and a dependable server
 
@@ -49,9 +52,18 @@ The release candidates add no features. Their job is to make everything above ho
 
 ## 2.1: the everyday jobs, without a terminal
 
-2.1 is the release a family sees. Its aim is that ordinary jobs no longer need a terminal.
+2.1 is the first release a family sees after 2.0. Its aim is that the most ordinary jobs no longer need a terminal. It is kept small on purpose.
 
-### Drives
+- **A downloadable installer.** One file from the release page: download it, run it, and the setup window opens. The same thing is offered as a one-line command. Installing with `git clone` and `sudo bash install.sh` stays supported and tested for people who prefer it.
+- **Remove an app from the dashboard.** A Remove button that takes the app away and keeps its data.
+- **Look inside a backup and bring back one file.** On the Backups page, pick a past backup, browse its folders and press Bring back on one file or folder. The restore always goes into a new folder and never replaces anything.
+- **Only the owner sees the dashboard.** A friend or relative with access to one app can no longer view the server's status, drives and backups.
+- **The self-healing upgrade.** Today a failed upgrade puts the old release back. If that way back fails too, a person has to step in. In 2.1 the server recovers from that by itself.
+- **Immich 4.** Immich's new major version, for new servers and, when the owner chooses it on the Updates page, for servers that run Immich 3 today. The step up changes Immich's database in a way that cannot be reversed, so a snapshot is taken first and a failed step brings the photos' database back from it.
+
+## 2.2: drives
+
+Everything about drives in one release, so that this code changes alone and is tested alone.
 
 - **Drives per app, on the dashboard.** Each app's data gets its own controls: add a drive, replace a drive (the data moves across), and delete. Delete removes files, so it explains what will be lost twice: under the button, and again in the confirmation.
 - **A guided "a drive is broken" page.** When a drive is gone for good, one page says which drive it is, what was on it, which backups exist, what will come back and what will not, and offers a button to prepare a new drive and start the restore.
@@ -59,34 +71,32 @@ The release candidates add no features. Their job is to make everything above ho
 - **Drive health checks on a schedule, in plain words.** A monthly self-test of each drive. Warnings say what to do first: "check the cable" when only connection errors grow, "replace the drive" when the drive itself is failing.
 - **Add protection to a single media drive.** Plug in a second disk, press a button, and films and backups survive one drive failing.
 - **Setup prepares a brand-new empty drive itself**, so a beginner need not type a format command. It never offers a disk that holds files.
+- **Encrypted backups on the media drive and the USB drive.** Today most of these copies can be read by anyone who holds the drive. In 2.2 they are encrypted, and opened with the password you already use to sign in to the server.
 
-### Backups
+## 2.3: backups that reach further
 
-- **Look inside a backup and bring back one file.** On the Backups page, pick a past backup, browse its folders and press Bring back on one file or folder. The restore always goes into a new folder and never replaces anything.
 - **Encrypted backup cards.** Today a [backup card](Backup-cards) is a plain copy that anyone holding it can read. In 2.1 a card is encrypted with a passphrase and can still be recovered without the server.
 - **Off-site backup without a second household.** Family Nest sends encrypted backups to another family's NekoServer. 2.1 adds a cloud storage bucket as a second destination, with the same schedule and checks.
 - **Family Nest, kinder to both households.** Both are told a day early when the next backup will not fit. When a slot is removed, the other household's dashboard and phone say so within minutes.
 - **Alerts that are hard to miss.** The dashboard says plainly when a failed backup or a drive warning has no way to reach a phone.
 - **A printable "if the server is lost" sheet.** One page for a drawer: where the backup password is kept, which backup drives and cards exist, and the first steps to take. It says where to find each secret and does not print the secrets themselves.
 
-### Apps
+**Groundwork, before any new app is added**
 
-- **Remove an app from the dashboard.** A Remove button that takes the app away and keeps its data.
-- **Gentle app restarts and a memory warning.** Some apps slowly use more memory. The server restarts such an app at a quiet time and warns when memory runs short. It sets no hard memory limits, because those make apps crash.
+- **Each app described once.** Today one app is named in dozens of files. In 2.3 each app has one description that every part of the server reads. Users see nothing new, but every app added later, and pro mode, stand on it.
+- **One queue for every job.** Backups, updates, upgrades and drive moves stand in one line with one set of rules. It stays fully automatic.
+
+## 2.4: more apps
+
 - **Home Assistant** as an app, for smart-home devices: installed, updated with undo, backed up and shown on the dashboard like the others.
 - **Game streaming to the living-room PC**, for playing games from a gaming PC on the TV. The server installs the receiving side and explains step by step how to set up the sending side on the gaming PC.
 - **The graphics card, where there is one.** The built-in assistant and photo search use it, so they answer faster. A server without one keeps working as now.
 - **Names instead of port numbers.** Each app gets a name on your private network, and a wizard shares it with family members and TVs.
-
-### Installing and upgrading
-
-- **A downloadable installer.** One file from the release page: download it, run it, and the setup window opens. The same thing is offered as a one-line command. Installing with `git clone` and `sudo bash install.sh` stays supported and tested for people who prefer it.
-- **The self-healing upgrade.** Today a failed upgrade puts the old release back. If that way back fails too, a person has to step in. In 2.1 the server recovers from that by itself.
-- **Only the owner sees the dashboard.** A friend or relative with access to one app can no longer view the server's status, drives and backups.
+- **Gentle app restarts and a memory warning.** Some apps slowly use more memory. The server restarts such an app at a quiet time and warns when memory runs short. It sets no hard memory limits, because those make apps crash.
 
 ## 2.5: an account for each family member
 
-2.5 reshapes the inside of NekoServer and adds the one big feature that depends on that groundwork. It may be split into two releases when its design is done.
+2.5 adds the one big feature that stands on the groundwork of 2.3. It may be split into two releases when its design is done.
 
 ### Family accounts with automatic sign-in
 
@@ -98,13 +108,12 @@ The release candidates add no features. Their job is to make everything above ho
 
 - A member's photos are private by default. A shared family album holds what they choose to show everyone.
 - **The admin sees only what is shared with them.** No page, backup browser or assistant answer shows one member's private things to anyone else.
+- These are two different promises, and the roadmap keeps them apart. The first is about what NekoServer shows: its pages never show one member's private things to another. It does not stop someone with full control of the server from reading the files on its drives. Only the stronger lock below does that.
 - Each new member can choose a stronger lock: their private files are encrypted with a key only they hold, so even the server's owner cannot read them. The cost is stated before they choose: a forgotten password means those files are gone for good.
 
 ### The groundwork
 
-- **Each app described once.** Today one app is named in dozens of files. In 2.5 each app has one description that every part of the server reads. Users see nothing new, but pro mode stands on it.
 - **A tested version list.** Today each app follows its makers' newest release after a week's wait, with a snapshot first and an automatic undo if it does not come back healthy. In 2.5 a server only moves to app versions that the project has run together and seen working.
-- **One queue for every job.** Backups, updates, upgrades and drive moves stand in one line with one set of rules. It stays fully automatic.
 - **One activity list with history**: what is running, what just finished, and older alerts.
 - **Access to shared folders per person**: for example, a child can watch the films but not delete them.
 
@@ -161,7 +170,7 @@ Ideas noted, not planned:
 ## What could change this plan
 
 - **A release takes as long as it takes.** Nothing ships on a date; it ships when its tests pass on real machines.
-- **Sizes are estimates.** Nothing after 2.0 has a finished design yet.
+- **Sizes are estimates.** Nothing after 2.0 has a finished design yet, and a release that grows too big is split again.
 - **Real use decides.** Once 2.0 is out, what people actually run into may move items up or down this list.
 
 Have an idea or a problem? Open an [issue](https://github.com/fp581/NekoServer-All/issues). For a security problem, please use **Report a vulnerability** on the repository's Security tab instead.
