@@ -195,7 +195,7 @@ Ideas noted, not planned:
 
 ## What is tested, and how well
 
-NekoServer says plainly how much testing stands behind each Linux it runs on, and later behind hardware and apps too.
+NekoServer already says how much testing stands behind each Linux and each way of setting up drives: its [support page](https://github.com/fp581/NekoServer-All/blob/main/nekoserver/SUPPORT.md) marks every choice as tested, experimental or not supported. The plan is to make those levels finer and to cover hardware and apps too:
 
 | Level | What it means |
 | --- | --- |
@@ -203,8 +203,6 @@ NekoServer says plainly how much testing stands behind each Linux it runs on, an
 | Supported | Installed and upgraded automatically in the project's checks for every release |
 | Experimental | Expected to work, little testing |
 | Community | Kept working by its users, as well as they can |
-
-The list of which Linux is at which level is in the [README](https://github.com/fp581/NekoServer-All#readme) from 2.0.0.
 
 ## What could change this plan
 
