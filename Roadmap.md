@@ -75,8 +75,8 @@ Everything about drives in one release, so that this code changes alone and is t
 
 ## 2.3: backups that reach further
 
-- **Encrypted backup cards.** Today a [backup card](Backup-cards) is a plain copy that anyone holding it can read. In 2.1 a card is encrypted with a passphrase and can still be recovered without the server.
-- **Off-site backup without a second household.** Family Nest sends encrypted backups to another family's NekoServer. 2.1 adds a cloud storage bucket as a second destination, with the same schedule and checks.
+- **Encrypted backup cards.** Today a [backup card](Backup-cards) is a plain copy that anyone holding it can read. In 2.3 a card is encrypted with a passphrase and can still be recovered without the server.
+- **Off-site backup without a second household.** Family Nest sends encrypted backups to another family's NekoServer. 2.3 adds a cloud storage bucket as a second destination, with the same schedule and checks.
 - **Family Nest, kinder to both households.** Both are told a day early when the next backup will not fit. When a slot is removed, the other household's dashboard and phone say so within minutes.
 - **Alerts that are hard to miss.** The dashboard says plainly when a failed backup or a drive warning has no way to reach a phone.
 - **A printable "if the server is lost" sheet.** One page for a drawer: where the backup password is kept, which backup drives and cards exist, and the first steps to take. It says where to find each secret and does not print the secrets themselves.
