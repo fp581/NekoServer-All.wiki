@@ -1,4 +1,4 @@
-NekoServer has two main components. The **Python installer** collects settings and configures the machine. The **Rust runtime** serves the dashboard and runs scheduled jobs under systemd. This page describes **v1.2.8** and labels the Family Nest work in **v2.0.0-rc.2**. Paths are relative to the repository’s `nekoserver/` directory unless otherwise noted.
+NekoServer has two main components. The **Python installer** collects settings and configures the machine. The **Rust runtime** serves the dashboard and runs scheduled jobs under systemd. This page describes **v1.2.8** and labels the Family Nest work in **v2.0.0-rc.13**. Paths are relative to the repository’s `nekoserver/` directory unless otherwise noted.
 
 <a name="in-one-paragraph"></a>
 
@@ -38,7 +38,7 @@ Every job writes its result to `reports/jobs/<job>.json` on the apps drive, whic
 | First day of the month | Verify backups and test app snapshot restores | `maintenance.rs` |
 | Every few minutes | Collect dashboard readings and determine what needs attention | `collect.rs`, `notify.rs` |
 | Continuous | Serve the dashboard and handle authorized actions | `serve.rs`, `control.rs` |
-| Every 10 minutes in v2.0.0-rc.2 | Check for scheduled Family Nest backups | `nest/` |
+| Every 10 minutes in v2.0.0-rc.13 | Check for scheduled Family Nest backups | `nest/` |
 
 Job results go to `reports/jobs/<job>.json` on the apps drive. The dashboard uses these reports for status and error details. Resume records under `/etc/nekoserver-backups/*-resume.json` help the corresponding service finish or roll back interrupted operations.
 
@@ -65,9 +65,9 @@ App backends listen on `127.0.0.1`. The gateway publishes selected apps through 
 
 ## Family Nest
 
-[Family Nest](Family-Nest) is available in the v2.0.0-rc.2 prerelease. The server side uses restic to hold each household’s backups in a fixed-size, append-only slot. The sender encrypts its files before transfer, and the host applies retention locally. Implementation begins in `runtime/src/nest/` and `modules/family_nest.py` in the prerelease tag.
+[Family Nest](Family-Nest) is available in the v2.0.0-rc.13 prerelease. The server side uses restic to hold each household’s backups in a fixed-size, add-only space. The sender encrypts its files before transfer, and the nest deletes old backups by its own rules. Implementation begins in `runtime/src/nest/` and `modules/family_nest.py` in the prerelease tag.
 
-For the features still in development, see the [Family Nest release status](Family-Nest#planned-features).
+For more than one nest and the shared family library, see [Family Nest](Family-Nest#planned-features).
 
 ## Where things live
 
@@ -95,4 +95,4 @@ For the features still in development, see the [Family Nest release status](Fami
 
 Shared paths, ports, and app definitions live in `runtime/src/shared.json`, which setup and the runtime both read.
 
-[Browse stable source](https://github.com/fp581/NekoServer-All/tree/v1.2.10/nekoserver) · [Browse prerelease source](https://github.com/fp581/NekoServer-All/tree/v2.0.0-rc.2/nekoserver) · [Contributing guide](https://github.com/fp581/NekoServer-All/blob/main/CONTRIBUTING.md)
+[Browse stable source](https://github.com/fp581/NekoServer-All/tree/v1.2.10/nekoserver) · [Browse prerelease source](https://github.com/fp581/NekoServer-All/tree/v2.0.0-rc.13/nekoserver) · [Contributing guide](https://github.com/fp581/NekoServer-All/blob/main/CONTRIBUTING.md)

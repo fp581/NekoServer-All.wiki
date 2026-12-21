@@ -5,9 +5,9 @@ Choose which NekoServer releases your server receives and see how upgrades work.
 | Channel | What it offers | Current release |
 | --- | --- | --- |
 | **Stable** (default) | Published releases tagged `vX.Y.Z` | [v1.2.8](https://github.com/fp581/NekoServer-All/releases/tag/v1.2.8) |
-| **Beta** | Stable releases plus betas and release candidates | [v2.0.0-rc.2](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.2) |
+| **Beta** | Stable releases plus betas and release candidates | [v2.0.0-rc.13](https://github.com/fp581/NekoServer-All/releases/tag/v2.0.0-rc.13) |
 
-Betas and release candidates are prereleases. For a given version, numbered betas come first, followed by numbered release candidates and then the stable release. v2.0.0-rc.2 includes [Family Nest](Family-Nest) backups and restores, with additional features still in development.
+Betas and release candidates are prereleases. For a given version, numbered betas come first, followed by numbered release candidates and then the stable release. v2.0.0-rc.13 includes [Family Nest](Family-Nest) backups and restores.
 
 ## Join or leave the beta
 
@@ -22,7 +22,7 @@ Use **v1.2.5 or later** to move to the current 2.0 prerelease. The **Join the be
 
 ## Upgrade
 
-NekoServer checks for releases daily. Select **Check for updates** to look now. To upgrade, review the release notes under **Updates** → **NekoServer**, then select **Upgrade NekoServer** and enter your dashboard PIN. The progress bar is available on the v1.2.8 and v2.0.0-rc.2 dashboards. It shows download, runtime preparation, setup, and verification. You can close the dashboard while the upgrade runs.
+NekoServer checks for releases daily. Select **Check for updates** to look now. To upgrade, review the release notes under **Updates** → **NekoServer**, then select **Upgrade NekoServer** and enter your dashboard PIN. The progress bar is available on the v1.2.8 and v2.0.0-rc.13 dashboards. It shows download, runtime preparation, setup, and verification. You can close the dashboard while the upgrade runs.
 
 Automatic NekoServer upgrades are on by default. A release becomes eligible after the configured waiting period (seven days from first detection by default). The weekly update job applies it after the app update phase succeeds. Set `nekoserver_auto_upgrade` to `false` under `maintenance` in `my-config.json` to keep upgrades manual. [Maintenance guide](https://github.com/fp581/NekoServer-All/blob/v1.2.10/nekoserver/MONTHLY-MAINTENANCE.md#upgrading-nekoserver-itself)
 
